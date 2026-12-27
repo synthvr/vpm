@@ -1,7 +1,7 @@
 # SynthDesign tools for VRChat worlds
 
 - **DEAD ANGLE Occlusion Culling**: Sets up, bakes and checks occlusion culling for VRChat worlds.
-- **DARK SPOT Avatar Lighting**: Shows where avatars will be badly lit in a VRChat world and adds the missing light probes.
+- **BLACKPOINT Avatar Lighting**: Shows where avatars will be badly lit in a VRChat world and adds the missing light probes.
 
 ## Install
 
