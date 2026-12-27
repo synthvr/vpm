@@ -1,0 +1,59 @@
+{
+  "name": "SynthDesign",
+  "id": "dev.synthdesign.vpm",
+  "url": "https://synthvr.github.io/vpm/index.json",
+  "author": {
+    "name": "SYNTH",
+    "email": "synthvr@users.noreply.github.com",
+    "url": "https://www.instagram.com/synthvr/"
+  },
+  "packages": {
+    "dev.synthdesign.deadangle": {
+      "versions": {
+        "1.6.0": {
+          "name": "dev.synthdesign.deadangle",
+          "displayName": "DEAD ANGLE Occlusion Culling",
+          "version": "1.6.0",
+          "unity": "2022.3",
+          "description": "Sets up, bakes and checks occlusion culling for VRChat worlds.",
+          "author": {
+            "name": "SYNTH",
+            "email": "synthvr@users.noreply.github.com",
+            "url": "https://www.instagram.com/synthvr/"
+          },
+          "url": "https://synthvr.github.io/vpm/packages/dev.synthdesign.deadangle-1.6.0.zip",
+          "vpmDependencies": {},
+          "legacyFolders": {
+            "Assets\\SynthDesign\\DeadAngle": ""
+          },
+          "legacyFiles": {
+            "Assets\\synthsystem\\Editor\\SynthOcclusion.dll": ""
+          },
+          "zipSHA256": "eb007b953716448f6d18136537158c3fd32566cb8586953fc0de3cbd7c03649a"
+        }
+      }
+    },
+    "dev.synthdesign.darkspot": {
+      "versions": {
+        "1.0.0": {
+          "name": "dev.synthdesign.darkspot",
+          "displayName": "DARK SPOT Avatar Lighting",
+          "version": "1.0.0",
+          "unity": "2022.3",
+          "description": "Shows where avatars will be badly lit in a VRChat world and adds the missing light probes.",
+          "author": {
+            "name": "SYNTH",
+            "email": "synthvr@users.noreply.github.com",
+            "url": "https://www.instagram.com/synthvr/"
+          },
+          "url": "https://synthvr.github.io/vpm/packages/dev.synthdesign.darkspot-1.0.0.zip",
+          "vpmDependencies": {},
+          "legacyFolders": {
+            "Assets\\SynthDesign\\DarkSpot": ""
+          },
+          "zipSHA256": "0152a491fa5d1a23fbee82c539bc561a9cd3861d07515fa01df8aff63259dfe8"
+        }
+      }
+    }
+  }
+}
