@@ -70,7 +70,7 @@ figure{margin:0;border:1px solid var(--line)}figcaption{padding:.55rem .75rem;bo
 .link{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.9rem;font-size:var(--sm)}
 code{font:500 var(--sm)/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:2rem var(--pad);font-size:var(--xs);color:var(--ghost)}footer img{width:80px}footer ul{display:flex;gap:1.25rem}
+footer{padding:2rem var(--pad)}footer img{width:80px}
 @media(max-width:860px){.body,.steps li{grid-template-columns:minmax(0,1fr)}.cut{clip-path:polygon(70% 0,100% 0,100% 100%,20% 100%)}}
 @media(max-width:420px){.bar li a{padding:.6rem .45rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
@@ -79,11 +79,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <a href="https://portfolio.synth-design.xyz/" aria-label="SYNTH portfolio"><img src="assets/logo.svg" alt="" width="105" height="58"></a>
+  <a href="#top" aria-label="SYNTH, back to top"><img src="assets/logo.svg" alt="" width="105" height="58"></a>
   <nav aria-label="Main"><ul><li><a href="#dead-angle">Dead Angle</a></li><li><a href="#blackpoint">Blackpoint</a></li><li><a href="#install">Install</a></li></ul></nav>
 </header>
 <main id="main">
-  <section class="hero">
+  <section class="hero" id="top">
     <div class="stack" aria-hidden="true"><span style="color:#1d1f22">Tools</span><span style="color:#2a2d31;filter:blur(3px);--x:1.8%;--d:.07s">Tools</span><span style="color:#8f9397;--x:-3.1%;--d:.14s">Tools</span><span style="color:#b9bcbf;--x:-4.3%;--d:.21s">Tools</span><span style="color:#2a2d31;filter:blur(2px);--x:-3.8%;--d:.28s">Tools</span><span style="color:#1d1f22;--x:-4.1%;--d:.35s">Tools</span></div>
     <div class="cut" aria-hidden="true"><canvas id="dust"></canvas></div>
     <canvas class="grain" aria-hidden="true"></canvas>
@@ -141,7 +141,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
     </ol>
   </section>
 </main>
-<footer><img src="assets/logo.svg" alt="SYNTH" width="105" height="58"><ul><li><a href="https://portfolio.synth-design.xyz/">Portfolio</a></li><li><a href="https://www.instagram.com/synthvr/">Instagram</a></li><li><a href="https://github.com/synthvr/vpm">GitHub</a></li></ul></footer>
+<footer><img src="assets/logo.svg" alt="SYNTH" width="105" height="58"></footer>
 <script>
 // Dust in the shape of a room cut open, like the model in Dead Angle.
 const dust = document.getElementById('dust');
