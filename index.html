@@ -1,1 +1,183 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SynthDesign</title><style>body{background:#101113;color:#f5f5f5;font:16px/1.5 sans-serif;max-width:36em;margin:4em auto;padding:0 1.5em}a.b{display:inline-block;background:#f5f5f5;color:#101113;padding:.6em 1.2em;text-decoration:none;font-weight:bold}li{margin:1em 0}code{color:#8f9397;word-break:break-all}</style><h1>SynthDesign</h1><p>Tools for VRChat worlds.</p><ul><li><b>DEAD ANGLE Occlusion Culling</b><br>Sets up, bakes and checks occlusion culling for VRChat worlds.</li><li><b>BLACKPOINT Avatar Lighting</b><br>Shows where avatars will be badly lit in a VRChat world and adds the missing light probes.</li></ul><p><a class="b" href="vcc://vpm/addRepo?url=https%3A%2F%2Fsynthvr.github.io%2Fvpm%2Findex.json">Add to VCC</a></p><p>Or paste this under Settings, Packages, Add Repository:<br><code>https://synthvr.github.io/vpm/index.json</code></p></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYNTH, tools for VRChat worlds</title>
+<meta name="description" content="Unity tools for VRChat world creators: Dead Angle for occlusion culling, Blackpoint for avatar lighting.">
+<meta name="theme-color" content="#101113">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(assets/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--black:#101113;--graphite:#2a2d31;--steel:#8f9397;--white:#f5f5f5;--ghost:#b9bcbf;--line:rgba(245,245,245,.18);--pad:clamp(1rem,3vw,2.5rem);--bar:3.5rem;--xs:.75rem;--sm:.875rem}
+*,::before,::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 1rem);text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--white);font:1rem/1.5 Inter,system-ui,sans-serif;font-feature-settings:"ss01","cv11";letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+::selection{background:var(--white);color:var(--black)}
+:focus-visible{outline:2px solid currentcolor;outline-offset:3px}
+.skip{position:absolute;left:var(--pad);top:-4rem;z-index:9;background:var(--white);color:var(--black);padding:.5rem 1rem}.skip:focus{top:1rem}
+.grain{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.16;image-rendering:pixelated}
+.title,.stack,.rift{font-weight:900;text-transform:uppercase;letter-spacing:-.035em;line-height:.78}
+.title{font-size:clamp(2.6rem,11vw,11rem)}
+.title::before{content:".//";content:".//" / "";letter-spacing:-.05em;margin-right:.04em;color:var(--steel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.85rem 1.3rem;border:1px solid var(--white);background:var(--white);color:var(--black);font:600 var(--sm)/1.5 Inter,system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:var(--black);color:var(--white)}
+.ghost{background:var(--black);color:var(--white)}.ghost:hover,.ghost:focus-visible{background:var(--white);color:var(--black)}
+
+.bar{position:fixed;inset:0 0 auto;z-index:5;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--pad);background:var(--black);border-bottom:1px solid var(--line)}
+.bar img{width:58px}.bar ul{display:flex}
+.bar li a{display:block;padding:.6rem;font-size:var(--xs);font-weight:500;color:var(--ghost);text-decoration:none}.bar li a:hover{color:var(--white)}
+
+.hero{position:relative;height:100svh;min-height:38rem;max-height:70rem;overflow:hidden}
+.stack{position:absolute;left:-.04em;top:calc(var(--bar) + .5rem);font-size:clamp(5rem,min(21vw,23svh),24rem)}
+.stack span{display:block;transform:translateX(var(--x,0));animation:slam .5s steps(5) var(--d,0s) both}
+@keyframes slam{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0)}}
+.cut{position:absolute;inset:var(--bar) 0 0;clip-path:polygon(62% 0,100% 0,100% 100%,34% 100%);background:var(--black);animation:cut .7s steps(7) .3s both}
+@keyframes cut{0%{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}}
+.cut canvas{width:100%;height:100%}
+.copy{position:absolute;left:0;bottom:0;z-index:2;width:min(100%,38rem);padding:1.75rem var(--pad) var(--pad);background:var(--black);border:solid var(--line);border-width:1px 1px 0 0}
+h1{font-size:clamp(1.75rem,3.4vw,3rem);font-weight:700;line-height:1.04;letter-spacing:-.02em}
+.sub{margin-top:.9rem;color:var(--ghost);font-size:var(--sm)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+
+.tool{padding:clamp(4rem,10vh,6rem) var(--pad)}
+.tool+.tool{border-top:1px solid var(--line)}
+.tool .title{margin-bottom:clamp(2rem,5vh,3rem)}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:2rem clamp(2rem,6vw,6rem);align-items:start}
+.lede{font-size:clamp(1.3rem,2.3vw,2rem);font-weight:600;line-height:1.16;letter-spacing:-.02em;max-width:24em}
+.does{margin-top:1.75rem;max-width:36rem;color:var(--ghost)}.does li{padding:.7rem 0;border-top:1px solid var(--line)}
+.does b{color:var(--white);font-weight:600}
+.plates{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:1.75rem;max-width:36rem;background:var(--line);border:1px solid var(--line)}
+.plates div{background:var(--black);padding:1rem 1.1rem 1.2rem}.plates .wide{grid-column:1/-1}
+dt{font-size:var(--xs);color:var(--steel);margin-bottom:.5rem}
+dd{font-size:clamp(1.4rem,3vw,2.5rem);font-weight:800;letter-spacing:-.03em;line-height:.95}.wide dd{font-size:1.05rem;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+figure{margin:0;border:1px solid var(--line)}figcaption{padding:.55rem .75rem;border-top:1px solid var(--line);font-size:var(--xs);font-weight:500;color:var(--steel)}
+
+.rift{position:relative;height:clamp(8rem,24vh,15rem);overflow:hidden;font-size:clamp(3rem,9vw,9rem);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(to bottom right,var(--black) 0 45%,var(--white) 45.1%)}
+.rift span{white-space:nowrap;color:#808080;mix-blend-mode:difference;transform:translateX(var(--x,0))}
+.rift span:nth-of-type(2){opacity:.6;filter:blur(2px)}.rift span:nth-of-type(3){opacity:.3}
+
+.install{background:var(--white);color:var(--black);padding:clamp(4rem,10vh,6rem) var(--pad)}
+.install .title::before{color:#777}
+.steps{margin-top:clamp(2rem,5vh,3rem);border-top:2px solid var(--black);border-bottom:2px solid var(--black)}
+.steps li{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:.75rem 1.5rem;align-items:center;padding:1.1rem .75rem}.steps li+li{border-top:1px solid var(--black)}
+.steps h3{font-size:clamp(1.4rem,3.4vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+.install .btn{background:var(--black);color:var(--white);border-color:var(--black)}.install .btn:hover,.install .btn:focus-visible{background:var(--white);color:var(--black)}
+.link{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.9rem;font-size:var(--sm)}
+code{font:500 var(--sm)/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:2rem var(--pad);font-size:var(--xs);color:var(--ghost)}footer img{width:80px}footer ul{display:flex;gap:1.25rem}
+@media(max-width:860px){.body,.steps li{grid-template-columns:minmax(0,1fr)}.cut{clip-path:polygon(70% 0,100% 0,100% 100%,20% 100%)}}
+@media(max-width:420px){.bar li a{padding:.6rem .45rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a href="https://portfolio.synth-design.xyz/" aria-label="SYNTH portfolio"><img src="assets/logo.svg" alt="" width="105" height="58"></a>
+  <nav aria-label="Main"><ul><li><a href="#dead-angle">Dead Angle</a></li><li><a href="#blackpoint">Blackpoint</a></li><li><a href="#install">Install</a></li></ul></nav>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="stack" aria-hidden="true"><span style="color:#1d1f22">Tools</span><span style="color:#2a2d31;filter:blur(3px);--x:1.8%;--d:.07s">Tools</span><span style="color:#8f9397;--x:-3.1%;--d:.14s">Tools</span><span style="color:#b9bcbf;--x:-4.3%;--d:.21s">Tools</span><span style="color:#2a2d31;filter:blur(2px);--x:-3.8%;--d:.28s">Tools</span><span style="color:#1d1f22;--x:-4.1%;--d:.35s">Tools</span></div>
+    <div class="cut" aria-hidden="true"><canvas id="dust"></canvas></div>
+    <canvas class="grain" aria-hidden="true"></canvas>
+    <div class="copy">
+      <h1>tools for VRChat worlds.</h1>
+      <p class="sub">find what players never see, and where they turn black. for Unity 2022.3.</p>
+      <div class="row"><a class="btn" href="vcc://vpm/addRepo?url=https%3A%2F%2Fsynthvr.github.io%2Fvpm%2Findex.json">Add to VCC</a><a class="btn ghost" href="#dead-angle">see the tools</a></div>
+    </div>
+  </section>
+
+  <section class="tool" id="dead-angle">
+    <h2 class="title">Dead Angle</h2>
+    <div class="body">
+      <div>
+        <p class="lede">occlusion culling in one click. set up, baked and checked.</p>
+        <ul class="does">
+          <li><b>Sets it up.</b> Decides for every object whether it can hide others, only be hidden, or should be left alone, and says why.</li>
+          <li><b>Picks the bake values</b> from your scene and makes a view area for each room.</li>
+          <li><b>Checks the bake</b> from where players can stand, and bakes again if something visible goes missing.</li>
+          <li><b>Shows your world</b> as a small 3D model, cut open so you can see inside.</li>
+        </ul>
+        <dl class="plates"><div><dt>Version</dt><dd>1.6.0</dd></div><div><dt>Download</dt><dd>59 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Dead Angle Occlusion Culling</dd></div></dl>
+      </div>
+      <figure><img src="assets/dead-angle.png" width="480" height="594" loading="lazy" alt="The Dead Angle window: two rooms as cut-open 3D models, the result of the check, and a list of objects with their roles."><figcaption>a test scene with two rooms, after the check</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="tool" id="blackpoint">
+    <h2 class="title">Blackpoint</h2>
+    <div class="body">
+      <div>
+        <p class="lede">see where avatars turn black, before your players do.</p>
+        <ul class="does">
+          <li><b>Colours the floor</b> everywhere players can stand. Green is fine, amber is too dark, red has no light probes nearby.</li>
+          <li><b>Adds missing light probes</b> and moves the ones stuck in walls. Ctrl+Z undoes it.</li>
+          <li><b>Test figure.</b> Drag it through the scene to see how an avatar would be lit.</li>
+          <li><b>Made for dark worlds too.</b> You decide how dark is too dark.</li>
+        </ul>
+        <dl class="plates"><div><dt>Version</dt><dd>1.0.0</dd></div><div><dt>Download</dt><dd>38 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Blackpoint Avatar Lighting</dd></div></dl>
+      </div>
+      <figure><img src="assets/blackpoint.png" width="480" height="524" loading="lazy" alt="The Blackpoint window: how many spots have no probes, are too dark, or have probes stuck in walls, each with a button to show the next one."><figcaption>a test scene where half the rooms have no light</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="rift" aria-hidden="true"><span style="--x:-3%">.//INSTALL .//INSTALL .//INSTALL .//INSTALL</span><span style="--x:-7%">.//INSTALL .//INSTALL .//INSTALL .//INSTALL</span><span style="--x:-1.6%">.//INSTALL .//INSTALL .//INSTALL .//INSTALL</span><canvas class="grain"></canvas></div>
+
+  <section class="install" id="install">
+    <h2 class="title">Install</h2>
+    <ol class="steps">
+      <li><h3>add the listing</h3><div><a class="btn" href="vcc://vpm/addRepo?url=https%3A%2F%2Fsynthvr.github.io%2Fvpm%2Findex.json">Add to VCC</a>
+        <p class="link">Button does nothing? In VCC, open Settings, Packages, Add Repository and paste:</p>
+        <p class="link"><code id="url">https://synthvr.github.io/vpm/index.json</code><button class="btn" id="copy" type="button">Copy</button></p></div></li>
+      <li><h3>pick your tools</h3><p>In VCC, press Manage Project on your world and add Dead Angle, Blackpoint or both.</p></li>
+      <li><h3>open them</h3><p>In Unity, both are in the menu under Tools &gt; SynthDesign.</p></li>
+    </ol>
+  </section>
+</main>
+<footer><img src="assets/logo.svg" alt="SYNTH" width="105" height="58"><ul><li><a href="https://portfolio.synth-design.xyz/">Portfolio</a></li><li><a href="https://www.instagram.com/synthvr/">Instagram</a></li><li><a href="https://github.com/synthvr/vpm">GitHub</a></li></ul></footer>
+<script>
+// Dust in the shape of a room cut open, like the model in Dead Angle.
+const dust = document.getElementById('dust');
+function draw() {
+  const w = dust.width = dust.clientWidth, h = dust.height = dust.clientHeight, c = dust.getContext('2d');
+  const small = w < 860, s = small ? w * .2 : Math.min(w * .135, h * .3), ox = w * (small ? .66 : .74), oy = h * (small ? .36 : .5) + s * .2;
+  const at = (x, y, z) => [ox + (x - z) * .866 * s, oy + (x + z) * .5 * s - y * s];
+  const r = Math.random, dot = (p, a) => { c.globalAlpha = a; c.fillRect(p[0], p[1], 1, 1); };
+  c.fillStyle = '#f5f5f5';
+  const n = small ? 40000 : 90000;
+  for (let i = 0; i < n; i++) {
+    const a = r() * 2 - 1, b = r() * 2 - 1, y = r() * .7, k = r();
+    if (k < .2) dot([r() * w, r() * h], r() * .3);                              // loose dust
+    else if (k < .55) dot(at(a, 0, b), .2 + .8 * Math.exp(-3 * ((a + .3) ** 2 + (b + .2) ** 2)));   // floor, with a pool of light
+    else if (k < .72) dot(at(a, y, -1), .5 * r() + .1);                        // back walls
+    else if (k < .86) dot(at(-1, y, b), .25 * r() + .05);
+    else if (k < .93) dot(at(.25, y * .8, b * .55 - .45), .8);                  // divider
+    else dot(at(-.55 + a * .18, .22, .35 + b * .4), .95);                       // stage
+  }
+}
+draw();
+let wait; addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(draw, 150); });
+
+for (const g of document.querySelectorAll('.grain')) {
+  g.width = Math.ceil(g.clientWidth / 2); g.height = Math.ceil(g.clientHeight / 2);
+  const c = g.getContext('2d'), d = c.createImageData(g.width, g.height);
+  for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.random() * 255; d.data[i + 3] = 255; }
+  c.putImageData(d, 0, 0);
+}
+
+const copy = document.getElementById('copy');
+copy.onclick = async () => {
+  try { await navigator.clipboard.writeText(document.getElementById('url').textContent); copy.textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren(document.getElementById('url')); copy.textContent = 'Press Ctrl+C'; }
+  setTimeout(() => copy.textContent = 'Copy', 2000);
+};
+</script>
+</body>
+</html>
