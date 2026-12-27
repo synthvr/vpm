@@ -2,11 +2,7 @@
   "name": "SynthDesign",
   "id": "dev.synthdesign.vpm",
   "url": "https://synthvr.github.io/vpm/index.json",
-  "author": {
-    "name": "SYNTH",
-    "email": "synthvr@users.noreply.github.com",
-    "url": "https://www.instagram.com/synthvr/"
-  },
+  "author": "SYNTH",
   "packages": {
     "dev.synthdesign.deadangle": {
       "versions": {
