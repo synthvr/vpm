@@ -29,7 +29,7 @@ Baked light only works on things that never move. Avatars get their light from l
 1. Bake your lighting once, the way you always do.
 2. In the menu at the top, open Tools > SynthDesign > Blackpoint Avatar Lighting.
 3. Press "Check". The floor in the Scene view gets colours. Green is fine, amber is too dark, red has no light probes nearby.
-4. If you see red, press "Add missing probes".
+4. If you see red, press "Place probes". It lays an even grid of light probes. Probes you placed yourself stay.
 5. Bake your lighting again and press "Check" again.
 6. If a place is still amber, there is not enough light there. Add a light, or move the slider down if it is meant to be dark.
 7. Save and upload your world as usual.

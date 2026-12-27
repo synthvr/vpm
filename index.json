@@ -89,6 +89,25 @@
             "Assets\\SynthDesign\\Blackpoint": ""
           },
           "zipSHA256": "16465694b0625bd42f03f907f3546bc10460e0cdfb5ca0e600c4b7ef86abd3f0"
+        },
+        "1.2.0": {
+          "name": "dev.synthdesign.blackpoint",
+          "displayName": "BLACKPOINT Avatar Lighting",
+          "version": "1.2.0",
+          "unity": "2022.3",
+          "description": "Shows where avatars look too dark in your world and adds the missing light probes.",
+          "author": {
+            "name": "SYNTH",
+            "email": "synthvr@users.noreply.github.com",
+            "url": "https://www.instagram.com/synthvr/"
+          },
+          "url": "https://synthvr.github.io/vpm/packages/dev.synthdesign.blackpoint-1.2.0.zip",
+          "documentationUrl": "https://synthvr.github.io/vpm/#blackpoint",
+          "vpmDependencies": {},
+          "legacyFolders": {
+            "Assets\\SynthDesign\\Blackpoint": ""
+          },
+          "zipSHA256": "f81d36021f4da1ec6616ae7a153b03d5a914827b69ae697f07e61d4329e4cc7d"
         }
       }
     },
