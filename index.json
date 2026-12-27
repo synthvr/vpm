@@ -52,6 +52,24 @@
             "Assets\\SynthDesign\\Blackpoint": ""
           },
           "zipSHA256": "a2d65b35604d21ee365df412b644159290e039449c6533a3b8ab35a12e483c63"
+        },
+        "1.1.0": {
+          "name": "dev.synthdesign.blackpoint",
+          "displayName": "BLACKPOINT Avatar Lighting",
+          "version": "1.1.0",
+          "unity": "2022.3",
+          "description": "Shows where avatars will be badly lit in a VRChat world and adds the missing light probes.",
+          "author": {
+            "name": "SYNTH",
+            "email": "synthvr@users.noreply.github.com",
+            "url": "https://www.instagram.com/synthvr/"
+          },
+          "url": "https://synthvr.github.io/vpm/packages/dev.synthdesign.blackpoint-1.1.0.zip",
+          "vpmDependencies": {},
+          "legacyFolders": {
+            "Assets\\SynthDesign\\Blackpoint": ""
+          },
+          "zipSHA256": "66ce2313c5e4c860258361a30896fcb1f0f24f0584a58e043b39f0d01739c9e2"
         }
       }
     }
