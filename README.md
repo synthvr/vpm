@@ -37,3 +37,19 @@ Baked light only works on things that never move. Avatars get their light from l
 To take the new probes out again, press Ctrl+Z or delete the object "Light Probes (synth)" and bake again.
 
 Your floors need colliders, because that is how the tool finds out where players can stand.
+
+## SECTOR Hierarchy
+
+The bigger a world gets, the harder it is to find anything in the Hierarchy. Sector turns your main folders into coloured headers and puts small signs behind every object that has a script, is synced, is static or will not be uploaded. It also finds the right folder for objects that lie around.
+
+1. Open your world in Unity and save it.
+2. In the menu at the top, open Tools > SynthDesign > Sector Hierarchy. The folders in your scene become sectors, which are the coloured headers in the Hierarchy.
+3. Press "Sort". You get a list of loose objects and the sector each one belongs into.
+4. Untick everything that should stay where it is and press "Move ticked". The objects only move in the Hierarchy, not in your world.
+5. To make a new sector, select some objects and press "Group selection". Then press F2 in the Hierarchy and type a name.
+6. To find something, open the Find tab. It lists all scripts, synced objects and missing scripts. Click one to select it.
+7. Too many signs? Switch them off in the Display tab.
+
+To undo a move, press Ctrl+Z. If you remove Sector, your Hierarchy looks normal again and your objects stay where they are.
+
+Sector leaves an object alone when moving it could break a script or an animation. The list tells you why.

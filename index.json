@@ -91,6 +91,26 @@
           "zipSHA256": "16465694b0625bd42f03f907f3546bc10460e0cdfb5ca0e600c4b7ef86abd3f0"
         }
       }
+    },
+    "dev.synthdesign.sector": {
+      "versions": {
+        "1.0.0": {
+          "name": "dev.synthdesign.sector",
+          "displayName": "SECTOR Hierarchy",
+          "version": "1.0.0",
+          "unity": "2022.3",
+          "description": "Keeps the Hierarchy of your world tidy and shows what every object does.",
+          "author": {
+            "name": "SYNTH",
+            "email": "synthvr@users.noreply.github.com",
+            "url": "https://www.instagram.com/synthvr/"
+          },
+          "url": "https://synthvr.github.io/vpm/packages/dev.synthdesign.sector-1.0.0.zip",
+          "documentationUrl": "https://synthvr.github.io/vpm/#sector",
+          "vpmDependencies": {},
+          "zipSHA256": "d1f17f5c719b9b9d0c31c17f0058a554ddf44591bcbe3b0dcc97249a39e5bef1"
+        }
+      }
     }
   }
 }
