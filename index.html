@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SYNTH, tools for VRChat worlds</title>
-<meta name="description" content="Unity tools for VRChat world creators: Dead Angle for occlusion culling, Blackpoint for avatar lighting.">
+<meta name="description" content="Two Unity tools for VRChat worlds. Dead Angle makes them run better, Blackpoint fixes dark avatars.">
 <meta name="theme-color" content="#101113">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -49,8 +49,9 @@ h1{font-size:clamp(1.75rem,3.4vw,3rem);font-weight:700;line-height:1.04;letter-s
 .tool .title{margin-bottom:clamp(2rem,5vh,3rem)}
 .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:2rem clamp(2rem,6vw,6rem);align-items:start}
 .lede{font-size:clamp(1.3rem,2.3vw,2rem);font-weight:600;line-height:1.16;letter-spacing:-.02em;max-width:24em}
-.does{margin-top:1.75rem;max-width:36rem;color:var(--ghost)}.does li{padding:.7rem 0;border-top:1px solid var(--line)}
-.does b{color:var(--white);font-weight:600}
+.about{margin-top:1.25rem;max-width:36rem;color:var(--ghost)}
+.tool h3{margin-top:2rem;font-size:1.15rem;font-weight:700;letter-spacing:-.02em}
+.does{counter-reset:n;margin-top:.75rem;max-width:36rem}.does li{counter-increment:n;display:grid;grid-template-columns:2rem 1fr;padding:.7rem 0;border-top:1px solid var(--line)}.does li::before{content:counter(n);color:var(--steel);font-weight:700}
 .plates{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:1.75rem;max-width:36rem;background:var(--line);border:1px solid var(--line)}
 .plates div{background:var(--black);padding:1rem 1.1rem 1.2rem}.plates .wide{grid-column:1/-1}
 dt{font-size:var(--xs);color:var(--steel);margin-bottom:.5rem}
@@ -98,16 +99,14 @@ footer{padding:2rem var(--pad)}footer img{width:80px}
     <h2 class="title">Dead Angle</h2>
     <div class="body">
       <div>
-        <p class="lede">occlusion culling in one click. set up, baked and checked.</p>
-        <ul class="does">
-          <li><b>Sets it up.</b> Decides for every object whether it can hide others, only be hidden, or should be left alone, and says why.</li>
-          <li><b>Picks the bake values</b> from your scene and makes a view area for each room.</li>
-          <li><b>Checks the bake</b> from where players can stand, and bakes again if something visible goes missing.</li>
-          <li><b>Shows your world</b> as a small 3D model, cut open so you can see inside.</li>
-        </ul>
-        <dl class="plates"><div><dt>Version</dt><dd>1.6.0</dd></div><div><dt>Download</dt><dd>59 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Dead Angle Occlusion Culling</dd></div></dl>
+        <p class="lede">stop drawing what nobody can see.</p>
+        <p class="about">Unity normally draws things even when they are hidden behind a wall. Occlusion culling stops that, so your world runs better. Dead Angle sets it up, bakes it and checks that nothing disappears that players should see.</p>
+        <h3>how to use it</h3>
+        <ol class="does"><li>Open your world in Unity and save it.</li><li>In the menu at the top, open Tools &gt; SynthDesign &gt; Dead Angle Occlusion Culling.</li><li>Press "Set up, bake and check" and wait. Big worlds take longer.</li><li>Read the text above the buttons. If it says nothing visible goes missing, you are done.</li><li>If something does go missing, the Bake tab lists it. Click it to see where it is. Then search for the object in the Objects tab, set it to "Left alone" and press the white button again.</li><li>Save and upload your world as usual.</li></ol>
+        <p class="about">To take it all out again, open the Clean up tab and press "Reset occlusion". Your floors need colliders, because that is how the tool finds out where players can stand.</p>
+        <dl class="plates"><div><dt>Version</dt><dd>1.7.0</dd></div><div><dt>Download</dt><dd>59 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Dead Angle Occlusion Culling</dd></div></dl>
       </div>
-      <figure><img src="assets/dead-angle.png" width="480" height="594" loading="lazy" alt="The Dead Angle window: two rooms as cut-open 3D models, the result of the check, and a list of objects with their roles."><figcaption>a test scene with two rooms, after the check</figcaption></figure>
+      <figure><img src="assets/dead-angle.png" width="480" height="588" loading="lazy" alt="The Dead Angle window: two rooms as cut-open 3D models, the result of the check, and a list of objects with their roles."><figcaption>a test scene with two rooms, after the check</figcaption></figure>
     </div>
   </section>
 
@@ -115,16 +114,14 @@ footer{padding:2rem var(--pad)}footer img{width:80px}
     <h2 class="title">Blackpoint</h2>
     <div class="body">
       <div>
-        <p class="lede">see where avatars turn black, before your players do.</p>
-        <ul class="does">
-          <li><b>Colours the floor</b> everywhere players can stand. Green is fine, amber is too dark, red has no light probes nearby.</li>
-          <li><b>Adds missing light probes</b> and moves the ones stuck in walls. Ctrl+Z undoes it.</li>
-          <li><b>Test figure.</b> Drag it through the scene to see how an avatar would be lit.</li>
-          <li><b>Made for dark worlds too.</b> You decide how dark is too dark.</li>
-        </ul>
-        <dl class="plates"><div><dt>Version</dt><dd>1.1.0</dd></div><div><dt>Download</dt><dd>53 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Blackpoint Avatar Lighting</dd></div></dl>
+        <p class="lede">find the places where avatars turn black.</p>
+        <p class="about">Baked light only works on things that never move. Avatars get their light from light probes instead. Where probes are missing, avatars look wrong or turn black. Blackpoint shows you those places and adds the probes for you.</p>
+        <h3>how to use it</h3>
+        <ol class="does"><li>Bake your lighting once, the way you always do.</li><li>In the menu at the top, open Tools &gt; SynthDesign &gt; Blackpoint Avatar Lighting.</li><li>Press "Check". The floor in the Scene view gets colours. Green is fine, amber is too dark, red has no light probes nearby.</li><li>If you see red, press "Add missing probes".</li><li>Bake your lighting again and press "Check" again.</li><li>If a place is still amber, there is not enough light there. Add a light, or move the slider down if it is meant to be dark.</li><li>Save and upload your world as usual.</li></ol>
+        <p class="about">To take the new probes out again, press Ctrl+Z or delete the object "Light Probes (synth)" and bake again. Your floors need colliders, because that is how the tool finds out where players can stand.</p>
+        <dl class="plates"><div><dt>Version</dt><dd>1.1.0</dd></div><div><dt>Download</dt><dd>54 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Blackpoint Avatar Lighting</dd></div></dl>
       </div>
-      <figure><img src="assets/blackpoint.png" width="480" height="524" loading="lazy" alt="The Blackpoint window: how many spots have no probes, are too dark, or have probes stuck in walls, each with a button to show the next one."><figcaption>a test scene where half the rooms have no light</figcaption></figure>
+      <figure><img src="assets/blackpoint.png" width="480" height="504" loading="lazy" alt="The Blackpoint window: how many spots have no probes, are too dark, or have probes stuck in walls, each with a button to show the next one."><figcaption>a test scene where half the rooms have no light</figcaption></figure>
     </div>
   </section>
 

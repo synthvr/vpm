@@ -30,6 +30,28 @@
             "Assets\\synthsystem\\Editor\\SynthOcclusion.dll": ""
           },
           "zipSHA256": "eb007b953716448f6d18136537158c3fd32566cb8586953fc0de3cbd7c03649a"
+        },
+        "1.7.0": {
+          "name": "dev.synthdesign.deadangle",
+          "displayName": "DEAD ANGLE Occlusion Culling",
+          "version": "1.7.0",
+          "unity": "2022.3",
+          "description": "Makes your world run better by not drawing what players cannot see.",
+          "author": {
+            "name": "SYNTH",
+            "email": "synthvr@users.noreply.github.com",
+            "url": "https://www.instagram.com/synthvr/"
+          },
+          "url": "https://synthvr.github.io/vpm/packages/dev.synthdesign.deadangle-1.7.0.zip",
+          "documentationUrl": "https://synthvr.github.io/vpm/#dead-angle",
+          "vpmDependencies": {},
+          "legacyFolders": {
+            "Assets\\SynthDesign\\DeadAngle": ""
+          },
+          "legacyFiles": {
+            "Assets\\synthsystem\\Editor\\SynthOcclusion.dll": ""
+          },
+          "zipSHA256": "0c2b53a83c06e9641ed94812c353f65698e5dabd73cadb2387fa374950a6e3b6"
         }
       }
     },
@@ -58,18 +80,19 @@
           "displayName": "BLACKPOINT Avatar Lighting",
           "version": "1.1.0",
           "unity": "2022.3",
-          "description": "Shows where avatars will be badly lit in a VRChat world and adds the missing light probes.",
+          "description": "Shows where avatars look too dark in your world and adds the missing light probes.",
           "author": {
             "name": "SYNTH",
             "email": "synthvr@users.noreply.github.com",
             "url": "https://www.instagram.com/synthvr/"
           },
           "url": "https://synthvr.github.io/vpm/packages/dev.synthdesign.blackpoint-1.1.0.zip",
+          "documentationUrl": "https://synthvr.github.io/vpm/#blackpoint",
           "vpmDependencies": {},
           "legacyFolders": {
             "Assets\\SynthDesign\\Blackpoint": ""
           },
-          "zipSHA256": "66ce2313c5e4c860258361a30896fcb1f0f24f0584a58e043b39f0d01739c9e2"
+          "zipSHA256": "16465694b0625bd42f03f907f3546bc10460e0cdfb5ca0e600c4b7ef86abd3f0"
         }
       }
     }
