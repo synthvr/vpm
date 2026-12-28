@@ -128,6 +128,22 @@
           "documentationUrl": "https://synthvr.github.io/vpm/#sector",
           "vpmDependencies": {},
           "zipSHA256": "d1f17f5c719b9b9d0c31c17f0058a554ddf44591bcbe3b0dcc97249a39e5bef1"
+        },
+        "1.1.0": {
+          "name": "dev.synthdesign.sector",
+          "displayName": "SECTOR Hierarchy",
+          "version": "1.1.0",
+          "unity": "2022.3",
+          "description": "Keeps the Hierarchy of your world tidy and warns you before a move breaks something.",
+          "author": {
+            "name": "SYNTH",
+            "email": "synthvr@users.noreply.github.com",
+            "url": "https://www.instagram.com/synthvr/"
+          },
+          "url": "https://synthvr.github.io/vpm/packages/dev.synthdesign.sector-1.1.0.zip",
+          "documentationUrl": "https://synthvr.github.io/vpm/#sector",
+          "vpmDependencies": {},
+          "zipSHA256": "83b8b6b83ce158c6512c0942a43d8e0955914fa1fbdd2741cb7681a8993887be"
         }
       }
     }

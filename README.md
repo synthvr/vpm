@@ -40,16 +40,18 @@ Your floors need colliders, because that is how the tool finds out where players
 
 ## SECTOR Hierarchy
 
-The bigger a world gets, the harder it is to find anything in the Hierarchy. Sector turns your main folders into coloured headers and puts small signs behind every object that has a script, is synced, is static or will not be uploaded. It also finds the right folder for objects that lie around.
+The bigger a world gets, the harder it is to find anything in the Hierarchy. Sector turns your main folders into coloured bars, shows with icons what every object is, and marks what has a script, is synced, is static or will not be uploaded. It keeps itself up to date while you work. When you move something that a script or an animation needs where it was, it tells you.
 
 1. Open your world in Unity and save it.
-2. In the menu at the top, open Tools > SynthDesign > Sector Hierarchy. The folders in your scene become sectors, which are the coloured headers in the Hierarchy.
-3. Press "Sort". You get a list of loose objects and the sector each one belongs into.
+2. In the menu at the top, open Tools > SynthDesign > Sector Hierarchy. Your main folders become sectors, which are the coloured bars in the Hierarchy. New ones show up on their own.
+3. Press "Sort". You get a list of loose objects and the sector each one belongs to.
 4. Untick everything that should stay where it is and press "Move ticked". The objects only move in the Hierarchy, not in your world.
 5. To make a new sector, select some objects and press "Group selection". Then press F2 in the Hierarchy and type a name.
-6. To find something, open the Find tab. It lists all scripts, synced objects and missing scripts. Click one to select it.
-7. Too many signs? Switch them off in the Display tab.
+6. Drag things around as usual. If a move could break something, you get a warning with the reason. "Put back" undoes it.
+7. Before you delete something, select it and open the Links tab. It shows what needs it.
+8. To find something, open the Find tab and type a name or a component. "Show only" in the Sectors tab hides the rest of the world while you work.
+9. Too much on screen? Switch things off in the Display tab.
 
 To undo a move, press Ctrl+Z. If you remove Sector, your Hierarchy looks normal again and your objects stay where they are.
 
-Sector leaves an object alone when moving it could break a script or an animation. The list tells you why.
+Sector reads scripts, Udon graphs and animations, but it cannot see everything a script does. Test your world after a big change.
