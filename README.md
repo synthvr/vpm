@@ -44,7 +44,7 @@ The bigger an avatar or a world gets, the harder it is to find anything in the H
 
 1. Open your avatar or world project in Unity.
 2. In the menu at the top, open Tools > SynthDesign > Sector Hierarchy. The Hierarchy has its icons and coloured bars right away.
-3. Select an object. The Links tab draws how it works, from the menu over the parameter and the animation to the object.
+3. Select an object. The Links tab shows what changes it on the left and what belongs to it on the right. "Show steps" draws the whole way from the menu to the object.
 4. Hold the mouse over a box to light up everything that belongs to it. Click to select it in Unity, double click to go there. The mouse wheel zooms and dragging moves the picture.
 5. Animator layers, blend trees and menus have their own pictures. Double click on a controller to see all of its layers. What does not fit into the picture is in the lists above it.
 6. "Back" and "Forward" take you through what you looked at. The button on the right opens the thing in the Inspector, the Animator or the Animation window.
