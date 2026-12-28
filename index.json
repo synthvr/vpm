@@ -48,6 +48,28 @@
             "Assets\\synthsystem\\Editor\\SynthOcclusion.dll": ""
           },
           "zipSHA256": "0c2b53a83c06e9641ed94812c353f65698e5dabd73cadb2387fa374950a6e3b6"
+        },
+        "1.7.1": {
+          "name": "dev.synthdesign.deadangle",
+          "displayName": "DEAD ANGLE Occlusion Culling",
+          "version": "1.7.1",
+          "unity": "2022.3",
+          "description": "Makes your world run better by not drawing what players cannot see.",
+          "author": {
+            "name": "SYNTH",
+            "email": "synthvr@users.noreply.github.com",
+            "url": "https://www.instagram.com/synthvr/"
+          },
+          "url": "https://synthvr.github.io/vpm/packages/dev.synthdesign.deadangle-1.7.1.zip",
+          "documentationUrl": "https://synthvr.github.io/vpm/#dead-angle",
+          "vpmDependencies": {},
+          "legacyFolders": {
+            "Assets\\SynthDesign\\DeadAngle": ""
+          },
+          "legacyFiles": {
+            "Assets\\synthsystem\\Editor\\SynthOcclusion.dll": ""
+          },
+          "zipSHA256": "b19766f236e90fc783c0016a475cdf4e5a4afba2f039512f964a413aaab03d14"
         }
       }
     },
@@ -108,6 +130,25 @@
             "Assets\\SynthDesign\\Blackpoint": ""
           },
           "zipSHA256": "f81d36021f4da1ec6616ae7a153b03d5a914827b69ae697f07e61d4329e4cc7d"
+        },
+        "1.2.1": {
+          "name": "dev.synthdesign.blackpoint",
+          "displayName": "BLACKPOINT Avatar Lighting",
+          "version": "1.2.1",
+          "unity": "2022.3",
+          "description": "Shows where avatars look too dark in your world and adds the missing light probes.",
+          "author": {
+            "name": "SYNTH",
+            "email": "synthvr@users.noreply.github.com",
+            "url": "https://www.instagram.com/synthvr/"
+          },
+          "url": "https://synthvr.github.io/vpm/packages/dev.synthdesign.blackpoint-1.2.1.zip",
+          "documentationUrl": "https://synthvr.github.io/vpm/#blackpoint",
+          "vpmDependencies": {},
+          "legacyFolders": {
+            "Assets\\SynthDesign\\Blackpoint": ""
+          },
+          "zipSHA256": "1a7a89d18712fe95dd31329bdd0216839276f55a8c084f2f8cb607be18b8fea8"
         }
       }
     },
@@ -276,6 +317,22 @@
           "documentationUrl": "https://synthvr.github.io/vpm/#phase",
           "vpmDependencies": {},
           "zipSHA256": "6c6dfd7802ea41a4549dda80cf1b9b2a6aa698b24b462662b0423bef36c23ebe"
+        },
+        "1.1.0": {
+          "name": "dev.synthdesign.phase",
+          "displayName": "PHASE Animation Editor",
+          "version": "1.1.0",
+          "unity": "2022.3",
+          "description": "Makes toggles, outfits, sliders and faces for avatars, and edits animators, animations and menus in one window.",
+          "author": {
+            "name": "SYNTH",
+            "email": "synthvr@users.noreply.github.com",
+            "url": "https://www.instagram.com/synthvr/"
+          },
+          "url": "https://synthvr.github.io/vpm/packages/dev.synthdesign.phase-1.1.0.zip",
+          "documentationUrl": "https://synthvr.github.io/vpm/#phase",
+          "vpmDependencies": {},
+          "zipSHA256": "6eeb68b0f12f906b89591a8b1d106d73ae28f85921155c160429bcc6464ea8d5"
         }
       }
     }

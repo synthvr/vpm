@@ -34,7 +34,7 @@ Baked light only works on things that never move. Avatars get their light from l
 6. If a place is still amber, there is not enough light there. Add a light, or move the slider down if it is meant to be dark.
 7. Save and upload your world as usual.
 
-To take the new probes out again, press Ctrl+Z or delete the object "Light Probes (synth)" and bake again.
+To take the new probes out again, press Ctrl+Z or delete the object "Light Probes (grid)" and bake again.
 
 Your floors need colliders, because that is how the tool finds out where players can stand.
 
@@ -60,17 +60,25 @@ Up to version 1.7 Sector also showed what is connected to what and edited animat
 To make one toggle in Unity you need animations, an animator layer, a parameter and a menu entry, and all of them are in different windows. Phase makes them for you in one step. It also shows how everything on your avatar is connected, and you can edit all of it in the same window: animators, blend trees, animations, menus and parameters. Everything it makes are normal Unity and VRChat files, so they work without Phase too.
 
 1. Open your avatar project in Unity. In the menu at the top, open Tools > SynthDesign > Phase Animation Editor.
-2. To make something new, drag an object from the Hierarchy into the window, or select it and press "Create". Choose what you want, for example "On and off" or "Outfits". The picture on the right shows how it will look. Then press "Create" at the bottom.
-3. Press "Test" to try the menu of your avatar without uploading it. This happens on a copy, so your avatar stays the way it is.
-4. The list on the left holds the menu, the parameters, the animator layers, the blend trees and all animations. Click on anything to see it and to edit it on the right.
-5. Select an object in the Hierarchy to see what animates it. Click on a box to go there. "<" takes you back.
+2. The tabs at the top are in the order you need them: Explore, Create, Edit, Test and Fix. What you selected stays selected when you change the tab.
+3. Explore shows what is connected to what. Select an object in the Hierarchy or pick something from the list. The sentence above the picture tells you what changes it. Click on a box to go there, "<" takes you back. Nothing can be changed by accident here.
+4. Create makes something new. Drag an object from the Hierarchy into the window, or select it first. Choose what you want, for example "On and off" or "Outfits". The picture on the right shows how it will look. Then press "Create" at the bottom.
+5. Edit changes what is there. Pick a layer, a blend tree, an animation, a menu or a parameter from the list. Its settings are on the right.
 6. In a layer, click on a state or an arrow to change it. Drag states to move them, hold Shift to choose several. Right click on a state to make a transition. You can drag animations onto the picture.
 7. An animation opens as a timeline with your avatar above it. Drag the white line to move through it. Type a number to set a key, drag keys to move them and press Del to delete them. "Show curves" shows how the values change.
-8. If you renamed or moved objects, their animations stop working. Select your avatar in the Hierarchy and press "Look for lost objects". Phase finds the new places where it can, and you choose the rest.
-9. To use a layer again on another avatar, press "Save as template" in the layer. "Add layer" in the animator of the other avatar lists it.
-10. The Problems list shows what cannot work and why. Red means that it does not work, amber means that you should have a look.
+8. Test lets you try the menu of your avatar without uploading it. This happens on a copy, so your avatar stays the way it is.
+9. Fix lists what cannot work and why. Red means that it does not work, amber means that you should have a look. Next to it are the objects your animations lost because they were renamed or moved. Phase finds the new places where it can, and you choose the rest.
+10. To use a layer again on another avatar, press "Save as template" in the layer. "Add layer" in the animator of the other avatar lists it.
 11. Ctrl+Z takes every change back. Press Ctrl+S to save.
 
-If you remove Phase, everything you made with it stays and keeps working. New files are in Assets/Phase, in a folder with the name of your avatar.
+If you remove Phase, everything you made with it stays and keeps working. New files are in Assets/Animations, in a folder with the name of your avatar.
 
-Ctrl+Z takes a new toggle out of your avatar again, but its animation files stay in Assets/Phase. The preview does not move PhysBones and does not run scripts. An animator that several avatars share changes for all of them.
+Ctrl+Z takes a new toggle out of your avatar again, but its animation files stay in that folder. Version 1.0 used the folder Assets/Phase. You can rename it in Unity and everything keeps working. The preview does not move PhysBones and does not run scripts. An animator that several avatars share changes for all of them.
+
+## About AI
+
+To be open about it: the code of these tools was partly made with generative AI.
+
+They do not make art, and they never change the look of your avatar or world by themselves. They only do what you tell them to. No AI runs inside of them, and they leave no trace of themselves in what you export or upload.
+
+Please learn how to do these things by hand before you use any tool that makes them faster, this one or any other.
