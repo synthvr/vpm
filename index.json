@@ -160,6 +160,22 @@
           "documentationUrl": "https://synthvr.github.io/vpm/#sector",
           "vpmDependencies": {},
           "zipSHA256": "25b3f67306d0d7f3aec83b16d60b687e2f8725589c801b5736c001bd686bcd51"
+        },
+        "1.3.0": {
+          "name": "dev.synthdesign.sector",
+          "displayName": "SECTOR Hierarchy",
+          "version": "1.3.0",
+          "unity": "2022.3",
+          "description": "Shows in the Unity Hierarchy what every object is and what it is connected to, for avatars and worlds.",
+          "author": {
+            "name": "SYNTH",
+            "email": "synthvr@users.noreply.github.com",
+            "url": "https://www.instagram.com/synthvr/"
+          },
+          "url": "https://synthvr.github.io/vpm/packages/dev.synthdesign.sector-1.3.0.zip",
+          "documentationUrl": "https://synthvr.github.io/vpm/#sector",
+          "vpmDependencies": {},
+          "zipSHA256": "044867a54c23724ef83d1ade9f0d9a83d7209a57c5af9c6795c9712c4b33be50"
         }
       }
     }

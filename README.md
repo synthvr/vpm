@@ -40,22 +40,19 @@ Your floors need colliders, because that is how the tool finds out where players
 
 ## SECTOR Hierarchy
 
-The bigger an avatar or a world gets, the harder it is to find anything in the Hierarchy. Sector turns your avatars and main folders into coloured bars and shows with icons what every object is. You can give each object its own colour and icon, find things by component, tag, layer, shader or material, and see which toggles and blend trees change an object. When you move or rename something that a script or an animation needs, it tells you.
+The bigger an avatar or a world gets, the harder it is to find anything in the Hierarchy. Sector shows with icons what every object is, and turns your avatars and main folders into coloured bars. Select an object and you see everything it is connected to: materials, animations, animator states, parameters, menu toggles, blend trees, PhysBones, contacts, constraints and Udon scripts. Sector only shows things. It never changes your avatar or your world.
 
-1. Open your avatar or world project in Unity and save the scene.
-2. In the menu at the top, open Tools > SynthDesign > Sector Hierarchy. Your avatars and main folders become sectors, which are the coloured bars in the Hierarchy. New ones show up on their own.
-3. Open the Display tab and press "For avatars" or "For worlds". You can switch every part on and off there.
-4. To change the look of an object, hold Alt and click on it in the Hierarchy. Pick a colour, an icon or your own picture. "Pin" keeps the object at the top of the Sector window.
-5. Move the mouse over an object to see its components as small icons. A click on one opens it. The box on the right switches the object on and off.
-6. To make a dividing line, create an empty object and give it a name like "--- Clothes ---".
-7. To clean up, press "Sort". You get a list of loose objects and the sector each one belongs to. Untick what should stay and press "Move ticked". The objects only move in the Hierarchy, not in your scene.
-8. To make a new sector, select some objects and press "Group selection". Then press F2 in the Hierarchy and type a name.
-9. Move and rename things as usual. If that could break something, you get a warning with the reason. "Put back" undoes it. "Fix animations" keeps the change and corrects the animations.
-10. To find something, open the Find tab. Type a name or a component, or for example "shader:standard". The list next to it shows only one kind of object, such as pickups or PhysBone chains.
-11. To see what a toggle or a blend tree changes, open the Toggles tab. In world projects it is called Animators. Toggles made with VRCFury are listed too.
-12. Before you delete something, select it and open the Links tab. It shows what needs it and which toggles change it.
-13. In the Tools tab you can rename many objects at once, put them in order, select alike objects and remove missing scripts.
+1. Open your avatar or world project in Unity.
+2. In the menu at the top, open Tools > SynthDesign > Sector Hierarchy. The Hierarchy has its icons and coloured bars right away.
+3. Select an object. The Links tab lists everything that belongs to it, for example which animations change it and which menu toggle switches it.
+4. Click on a line to select that thing in Unity. Double click to see what it is connected to. With the plus you can open it without leaving the page.
+5. "Back" and "Forward" take you through what you looked at. The button on the right opens the thing in the Inspector, the Animator or the Animation window.
+6. Right click on a line for more, such as copying the path an animation needs. You can also right click on an object in the Hierarchy and choose Sector > Show links.
+7. To find something, open the Find tab. Type a name or a component, or for example "shader:standard". The list next to it shows only objects with one component.
+8. Move the mouse over an object in the Hierarchy to see its components as small icons. A click on one opens it.
+9. To give an object its own colour and icon, hold Alt and click on it in the Hierarchy. "Pin" keeps it at the top of the Links tab.
+10. In the Display tab you can switch every part on and off.
 
-To undo a change, press Ctrl+Z. If you remove Sector, your Hierarchy looks normal again and your objects stay where they are. Nothing of it is uploaded.
+If you remove Sector, your Hierarchy looks normal again. Nothing of it is uploaded.
 
-Sector reads scripts, Udon graphs and animations, but it cannot see everything a script does. Test your avatar or world after a big change.
+Sector cannot see what a script looks for by name while the world is running. "Nothing is connected to it" does not always mean that you can delete an object.
