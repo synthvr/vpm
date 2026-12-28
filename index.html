@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SYNTH, tools for VRChat worlds</title>
-<meta name="description" content="Three Unity tools for VRChat worlds. Dead Angle makes them run better, Blackpoint fixes dark avatars, Sector keeps the Hierarchy tidy.">
+<title>SYNTH, tools for VRChat creators</title>
+<meta name="description" content="Three Unity tools for VRChat creators. Dead Angle makes worlds run better, Blackpoint fixes dark avatars, Sector makes the Hierarchy easier to use for avatars and worlds.">
 <meta name="theme-color" content="#101113">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -89,7 +89,7 @@ footer{padding:2rem var(--pad)}footer img{width:80px}
     <div class="cut" aria-hidden="true"><canvas id="dust"></canvas></div>
     <canvas class="grain" aria-hidden="true"></canvas>
     <div class="copy">
-      <h1>tools for VRChat worlds.</h1>
+      <h1>tools for VRChat creators.</h1>
       <p class="sub">find what players never see, where they turn black, and everything in your Hierarchy. for Unity 2022.3.</p>
       <div class="row"><a class="btn" href="vcc://vpm/addRepo?url=https%3A%2F%2Fsynthvr.github.io%2Fvpm%2Findex.json">Add to VCC</a><a class="btn ghost" href="#dead-angle">see the tools</a></div>
     </div>
@@ -130,11 +130,11 @@ footer{padding:2rem var(--pad)}footer img{width:80px}
     <div class="body">
       <div>
         <p class="lede">find things in your Hierarchy again.</p>
-        <p class="about">The bigger a world gets, the harder it is to find anything in the Hierarchy. Sector turns your main folders into coloured bars, shows with icons what every object is, and marks what has a script, is synced, is static or will not be uploaded. It keeps itself up to date while you work. When you move something that a script or an animation needs where it was, it tells you.</p>
+        <p class="about">The bigger an avatar or a world gets, the harder it is to find anything in the Hierarchy. Sector turns your avatars and main folders into coloured bars and shows with icons what every object is. You can give each object its own colour and icon, find things by component, tag, layer, shader or material, and see which toggles and blend trees change an object. When you move or rename something that a script or an animation needs, it tells you.</p>
         <h3>how to use it</h3>
-        <ol class="does"><li>Open your world in Unity and save it.</li><li>In the menu at the top, open Tools &gt; SynthDesign &gt; Sector Hierarchy. Your main folders become sectors, which are the coloured bars in the Hierarchy. New ones show up on their own.</li><li>Press "Sort". You get a list of loose objects and the sector each one belongs to.</li><li>Untick everything that should stay where it is and press "Move ticked". The objects only move in the Hierarchy, not in your world.</li><li>To make a new sector, select some objects and press "Group selection". Then press F2 in the Hierarchy and type a name.</li><li>Drag things around as usual. If a move could break something, you get a warning with the reason. "Put back" undoes it.</li><li>Before you delete something, select it and open the Links tab. It shows what needs it.</li><li>To find something, open the Find tab and type a name or a component. "Show only" in the Sectors tab hides the rest of the world while you work.</li><li>Too much on screen? Switch things off in the Display tab.</li></ol>
-        <p class="about">To undo a move, press Ctrl+Z. If you remove Sector, your Hierarchy looks normal again and your objects stay where they are. Sector reads scripts, Udon graphs and animations, but it cannot see everything a script does. Test your world after a big change.</p>
-        <dl class="plates"><div><dt>Version</dt><dd>1.1.0</dd></div><div><dt>Download</dt><dd>58 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Sector Hierarchy</dd></div></dl>
+        <ol class="does"><li>Open your avatar or world project in Unity and save the scene.</li><li>In the menu at the top, open Tools &gt; SynthDesign &gt; Sector Hierarchy. Your avatars and main folders become sectors, which are the coloured bars in the Hierarchy. New ones show up on their own.</li><li>Open the Display tab and press "For avatars" or "For worlds". You can switch every part on and off there.</li><li>To change the look of an object, hold Alt and click on it in the Hierarchy. Pick a colour, an icon or your own picture. "Pin" keeps the object at the top of the Sector window.</li><li>Move the mouse over an object to see its components as small icons. A click on one opens it. The box on the right switches the object on and off.</li><li>To make a dividing line, create an empty object and give it a name like "--- Clothes ---".</li><li>To clean up, press "Sort". You get a list of loose objects and the sector each one belongs to. Untick what should stay and press "Move ticked". The objects only move in the Hierarchy, not in your scene.</li><li>To make a new sector, select some objects and press "Group selection". Then press F2 in the Hierarchy and type a name.</li><li>Move and rename things as usual. If that could break something, you get a warning with the reason. "Put back" undoes it. "Fix animations" keeps the change and corrects the animations.</li><li>To find something, open the Find tab. Type a name or a component, or for example "shader:standard". The list next to it shows only one kind of object, such as pickups or PhysBone chains.</li><li>To see what a toggle or a blend tree changes, open the Toggles tab. In world projects it is called Animators. Toggles made with VRCFury are listed too.</li><li>Before you delete something, select it and open the Links tab. It shows what needs it and which toggles change it.</li><li>In the Tools tab you can rename many objects at once, put them in order, select alike objects and remove missing scripts.</li></ol>
+        <p class="about">To undo a change, press Ctrl+Z. If you remove Sector, your Hierarchy looks normal again and your objects stay where they are. Nothing of it is uploaded. Sector reads scripts, Udon graphs and animations, but it cannot see everything a script does. Test your avatar or world after a big change.</p>
+        <dl class="plates"><div><dt>Version</dt><dd>1.2.0</dd></div><div><dt>Download</dt><dd>103 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Sector Hierarchy</dd></div></dl>
       </div>
       <figure><img src="assets/sector.png" width="480" height="392" loading="lazy" alt="The Unity Hierarchy with three coloured bars named Lobby, Club and Rooftop, icons for lights, sounds and scripts, and small signs behind objects that are synced, static or not uploaded."><figcaption>the Hierarchy of a test scene</figcaption></figure>
     </div>
@@ -148,7 +148,7 @@ footer{padding:2rem var(--pad)}footer img{width:80px}
       <li><h3>add the listing</h3><div><a class="btn" href="vcc://vpm/addRepo?url=https%3A%2F%2Fsynthvr.github.io%2Fvpm%2Findex.json">Add to VCC</a>
         <p class="link">Button does nothing? In VCC, open Settings, Packages, Add Repository and paste:</p>
         <p class="link"><code id="url">https://synthvr.github.io/vpm/index.json</code><button class="btn" id="copy" type="button">Copy</button></p></div></li>
-      <li><h3>pick your tools</h3><p>In VCC, press Manage Project on your world and add the ones you want.</p></li>
+      <li><h3>pick your tools</h3><p>In VCC, press Manage Project on your project and add the ones you want.</p></li>
       <li><h3>open them</h3><p>In Unity, they are in the menu under Tools &gt; SynthDesign.</p></li>
     </ol>
   </section>

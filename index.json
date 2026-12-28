@@ -144,6 +144,22 @@
           "documentationUrl": "https://synthvr.github.io/vpm/#sector",
           "vpmDependencies": {},
           "zipSHA256": "83b8b6b83ce158c6512c0942a43d8e0955914fa1fbdd2741cb7681a8993887be"
+        },
+        "1.2.0": {
+          "name": "dev.synthdesign.sector",
+          "displayName": "SECTOR Hierarchy",
+          "version": "1.2.0",
+          "unity": "2022.3",
+          "description": "Makes the Unity Hierarchy easier to read, search and sort, for avatars and worlds.",
+          "author": {
+            "name": "SYNTH",
+            "email": "synthvr@users.noreply.github.com",
+            "url": "https://www.instagram.com/synthvr/"
+          },
+          "url": "https://synthvr.github.io/vpm/packages/dev.synthdesign.sector-1.2.0.zip",
+          "documentationUrl": "https://synthvr.github.io/vpm/#sector",
+          "vpmDependencies": {},
+          "zipSHA256": "25b3f67306d0d7f3aec83b16d60b687e2f8725589c801b5736c001bd686bcd51"
         }
       }
     }
