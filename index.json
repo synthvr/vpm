@@ -297,6 +297,22 @@
           "documentationUrl": "https://synthvr.github.io/vpm/#sector",
           "vpmDependencies": {},
           "zipSHA256": "742076517ab833224eb9e85fa095abb2551db56196d56314deac2aa24f723986"
+        },
+        "2.0.1": {
+          "name": "dev.synthdesign.sector",
+          "displayName": "SECTOR Hierarchy",
+          "version": "2.0.1",
+          "unity": "2022.3",
+          "description": "Extends the Unity Hierarchy with component icons, parent lines, coloured bars, warning signs, a path bar and a search by component, tag, layer, shader or material.",
+          "author": {
+            "name": "SYNTH",
+            "email": "synthvr@users.noreply.github.com",
+            "url": "https://www.instagram.com/synthvr/"
+          },
+          "url": "https://synthvr.github.io/vpm/packages/dev.synthdesign.sector-2.0.1.zip",
+          "documentationUrl": "https://synthvr.github.io/vpm/#sector",
+          "vpmDependencies": {},
+          "zipSHA256": "fd46671a0f578aebc9e8bf6fcfe04762a0924b9433a5da2d40c7c18abaf8283c"
         }
       }
     },
@@ -349,6 +365,22 @@
           "documentationUrl": "https://synthvr.github.io/vpm/#phase",
           "vpmDependencies": {},
           "zipSHA256": "fb6ae329ae8b256c9bd5314740d3fcfae3017c93ba7ae3abc38c1573f16b29ca"
+        },
+        "1.2.1": {
+          "name": "dev.synthdesign.phase",
+          "displayName": "PHASE Animation Editor",
+          "version": "1.2.1",
+          "unity": "2022.3",
+          "description": "Animation editor for avatars: state machines, blend trees, animation curves, avatar masks, expression menus and synced parameters in one window, with a live preview and error checks.",
+          "author": {
+            "name": "SYNTH",
+            "email": "synthvr@users.noreply.github.com",
+            "url": "https://www.instagram.com/synthvr/"
+          },
+          "url": "https://synthvr.github.io/vpm/packages/dev.synthdesign.phase-1.2.1.zip",
+          "documentationUrl": "https://synthvr.github.io/vpm/#phase",
+          "vpmDependencies": {},
+          "zipSHA256": "620da1760d066ea1a01711af28df4be42296e1e13901f9d5a4b569083e648b86"
         }
       }
     }

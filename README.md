@@ -10,6 +10,8 @@ These tools do the repetitive work that simply has to get done. They make no art
 
 You need to know what you are doing. Please learn to do these things by hand before you use any tool that makes them faster, this one or any other. The best practice will always be to pick up the brush yourself.
 
+Because AI was used, I provide these tools for free. They should not be sold.
+
 The world is changing a lot. Let's use that to make our lives easier, not harder, and less hateful.
 
 ## Install
