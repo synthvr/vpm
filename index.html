@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SYNTH, tools for VRChat creators</title>
-<meta name="description" content="Three Unity tools for VRChat creators. Dead Angle makes worlds run better, Blackpoint fixes dark avatars, Sector makes the Hierarchy easier to use for avatars and worlds.">
+<meta name="description" content="Four Unity tools for VRChat creators. Dead Angle makes worlds run better, Blackpoint fixes dark avatars, Sector makes the Hierarchy easier to use, Phase makes toggles and edits animations.">
 <meta name="theme-color" content="#101113">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -73,7 +73,7 @@ code{font:500 var(--sm)/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhe
 
 footer{padding:2rem var(--pad)}footer img{width:80px}
 @media(max-width:860px){.body,.steps li{grid-template-columns:minmax(0,1fr)}.cut{clip-path:polygon(70% 0,100% 0,100% 100%,20% 100%)}}
-@media(max-width:420px){.bar li a{padding:.6rem .45rem}}
+@media(max-width:420px){.bar li a{padding:.6rem .3rem;font-size:.72rem;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
 </style>
 </head>
@@ -81,7 +81,7 @@ footer{padding:2rem var(--pad)}footer img{width:80px}
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a href="#top" aria-label="SYNTH, back to top"><img src="assets/logo.svg" alt="" width="105" height="58"></a>
-  <nav aria-label="Main"><ul><li><a href="#dead-angle">Dead Angle</a></li><li><a href="#blackpoint">Blackpoint</a></li><li><a href="#sector">Sector</a></li><li><a href="#install">Install</a></li></ul></nav>
+  <nav aria-label="Main"><ul><li><a href="#dead-angle">Dead Angle</a></li><li><a href="#blackpoint">Blackpoint</a></li><li><a href="#sector">Sector</a></li><li><a href="#phase">Phase</a></li><li><a href="#install">Install</a></li></ul></nav>
 </header>
 <main id="main">
   <section class="hero" id="top">
@@ -90,7 +90,7 @@ footer{padding:2rem var(--pad)}footer img{width:80px}
     <canvas class="grain" aria-hidden="true"></canvas>
     <div class="copy">
       <h1>tools for VRChat creators.</h1>
-      <p class="sub">find what players never see, where they turn black, and everything in your Hierarchy. for Unity 2022.3.</p>
+      <p class="sub">find what players never see and where they turn black, keep your Hierarchy tidy, and make toggles in one step. for Unity 2022.3.</p>
       <div class="row"><a class="btn" href="vcc://vpm/addRepo?url=https%3A%2F%2Fsynthvr.github.io%2Fvpm%2Findex.json">Add to VCC</a><a class="btn ghost" href="#dead-angle">see the tools</a></div>
     </div>
   </section>
@@ -130,13 +130,28 @@ footer{padding:2rem var(--pad)}footer img{width:80px}
     <div class="body">
       <div>
         <p class="lede">find things in your Hierarchy again.</p>
-        <p class="about">The bigger an avatar or a world gets, the harder it is to find anything in the Hierarchy. Sector shows with icons what every object is, and turns your avatars and main folders into coloured bars. Select an object and you see everything it is connected to: materials, animations, animator states, parameters, menu toggles, blend trees, PhysBones, contacts, constraints and Udon scripts. Blend trees, states, transitions, layers and parameters can be edited right next to the picture, and Sector tells you where something cannot work.</p>
+        <p class="about">The bigger an avatar or a world gets, the harder it is to find anything in the Hierarchy. Sector shows with icons what every object is, draws lines between them and turns your avatars and main folders into coloured bars. Small signs warn you about missing scripts, prefabs and links. A bar at the bottom takes you back, up and to your favourite objects.</p>
         <h3>how to use it</h3>
-        <ol class="does"><li>Open your avatar or world project in Unity.</li><li>In the menu at the top, open Tools &gt; SynthDesign &gt; Sector Hierarchy. The Hierarchy has its icons and coloured bars right away.</li><li>The list on the left holds the menu, the animator layers, the blend trees, all animations and the scripts. Click on anything to see its picture on the right.</li><li>The animations can be filtered. "In this scene" is played by something in the open scene, "Elsewhere" only by another file of the project, "Not used" by no file at all. Sector cannot see animations that a script loads by name.</li><li>Select an object to see what changes it on the left and what belongs to it on the right. "Show steps" draws the whole way from the menu to the object.</li><li>Hold the mouse over a box to light up everything that belongs to it. Click on it to go there. The mouse wheel zooms and dragging moves the picture.</li><li>The path above the picture shows where you are, for example avatar, animator, layer and state. Click on any part of it to go up. Without a selection you see the animator of your avatar.</li><li>"&lt;" and "&gt;" take you through what you looked at. The button on the right opens the thing where Unity edits it. "Show all" zooms out to the whole picture.</li><li>To edit a blend tree, open it from the list. The editor is next to the picture. You can change the parameter, add, remove and move animations, and set where each one plays. "Hide editor" gives the picture the whole page.</li><li>To edit a layer, open it from the list. Click on a state or an arrow to change it, drag states to move them, and double click on a state to open it. Right click on a state to make a transition, then click on the state it should lead to. Right click on an empty place for a new state.</li><li>To edit parameters and layers, open the animator itself, for example "FX" at the top of the Layers list. A new name for a parameter is used everywhere in that animator. Menus and parameter lists keep the old name, so change it there too.</li><li>Ctrl+Z takes every change back. Press Ctrl+S to save.</li><li>The Problems list shows what cannot work and why, for example a missing parameter, a transition that never happens or an animation for an object that is gone. Red means that it does not work, amber means that you should have a look. The same marks are in the lists and pictures.</li><li>Right click on a box for more, such as copying the path an animation needs. You can also right click on an object in the Hierarchy and choose Sector &gt; Show links.</li><li>To find something, open the Find tab. Type a name or a component, or for example "shader:standard". The list next to it shows only objects with one component.</li><li>Move the mouse over an object in the Hierarchy to see its components as small icons. A click on one opens it.</li><li>To give an object its own colour and icon, hold Alt and click on it in the Hierarchy. "Pin" puts it into its own list on the left.</li><li>In the Display tab you can switch every part on and off.</li></ol>
-        <p class="about">If you remove Sector, your Hierarchy looks normal again. What you changed in your animators stays. Nothing of Sector itself is uploaded. When you open an animation and the Animator of your avatar is empty, Sector puts the matching controller on it, because the Animation window needs one. Ctrl+Z takes it off again. Sector cannot see what a script looks for by name while the world is running. "Nothing is connected to it" does not always mean that you can delete an object. An animator that several avatars share changes for all of them.</p>
-        <dl class="plates"><div><dt>Version</dt><dd>1.7.0</dd></div><div><dt>Download</dt><dd>161 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Sector Hierarchy</dd></div></dl>
+        <ol class="does"><li>Open your avatar or world project in Unity. The Hierarchy has its icons, lines and coloured bars right away.</li><li>The bar at the bottom of the Hierarchy shows where the selected object is. Click on any part of it to go up. "&lt;" and "&gt;" take you back and forward through what you selected.</li><li>The star in the bar keeps the objects you need often. It also lists what you selected before.</li><li>Move the mouse over an object to see its components as small icons. Click on one to open it. Right click on it to always show it first or to hide it.</li><li>Hold the mouse over a sign on the right to read what it means.</li><li>To give an object its own colour, icon or bar, or a line above it, hold Alt and click on it.</li><li>To find something, press the magnifier in the bar. Type a name or a component, or for example "shader:standard". The list under it shows only objects with one component.</li><li>In the menu at the top, open Tools &gt; SynthDesign &gt; Sector Hierarchy and then the Display tab. There you can switch every part on and off, choose the row height and the indent, or start with the settings for worlds or avatars.</li></ol>
+        <p class="about">If you remove Sector, your Hierarchy looks normal again. It never changes your scene and nothing of it is uploaded. Up to version 1.7 Sector also showed what is connected to what and edited animators. That is its own tool now, called Phase.</p>
+        <dl class="plates"><div><dt>Version</dt><dd>2.0.0</dd></div><div><dt>Download</dt><dd>69 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Sector Hierarchy</dd></div></dl>
       </div>
-      <figure><img src="assets/sector.png" width="480" height="392" loading="lazy" alt="The Unity Hierarchy with three coloured bars named Lobby, Club and Rooftop, icons for lights, sounds and scripts, and small signs behind objects that are synced, static or not uploaded."><figcaption>the Hierarchy of a test scene</figcaption></figure>
+      <figure><img src="assets/sector.png" width="480" height="392" loading="lazy" alt="The Unity Hierarchy with three coloured bars named Lobby, Club and Rooftop, icons for lights and sounds, small signs behind objects that are synced, static, switched off or not uploaded, and a bar at the bottom that shows where the selected object is."><figcaption>the Hierarchy of a test scene</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="tool" id="phase">
+    <h2 class="title">Phase</h2>
+    <div class="body">
+      <div>
+        <p class="lede">make a toggle in one step.</p>
+        <p class="about">To make one toggle in Unity you need animations, an animator layer, a parameter and a menu entry, and all of them are in different windows. Phase makes them for you in one step. It also shows how everything on your avatar is connected, and you can edit all of it in the same window: animators, blend trees, animations, menus and parameters. Everything it makes are normal Unity and VRChat files, so they work without Phase too.</p>
+        <h3>how to use it</h3>
+        <ol class="does"><li>Open your avatar project in Unity. In the menu at the top, open Tools &gt; SynthDesign &gt; Phase Animation Editor.</li><li>To make something new, drag an object from the Hierarchy into the window, or select it and press "Create". Choose what you want, for example "On and off" or "Outfits". The picture on the right shows how it will look. Then press "Create" at the bottom.</li><li>Press "Test" to try the menu of your avatar without uploading it. This happens on a copy, so your avatar stays the way it is.</li><li>The list on the left holds the menu, the parameters, the animator layers, the blend trees and all animations. Click on anything to see it and to edit it on the right.</li><li>Select an object in the Hierarchy to see what animates it. Click on a box to go there. "&lt;" takes you back.</li><li>In a layer, click on a state or an arrow to change it. Drag states to move them, hold Shift to choose several. Right click on a state to make a transition. You can drag animations onto the picture.</li><li>An animation opens as a timeline with your avatar above it. Drag the white line to move through it. Type a number to set a key, drag keys to move them and press Del to delete them. "Show curves" shows how the values change.</li><li>If you renamed or moved objects, their animations stop working. Select your avatar in the Hierarchy and press "Look for lost objects". Phase finds the new places where it can, and you choose the rest.</li><li>To use a layer again on another avatar, press "Save as template" in the layer. "Add layer" in the animator of the other avatar lists it.</li><li>The Problems list shows what cannot work and why. Red means that it does not work, amber means that you should have a look.</li><li>Ctrl+Z takes every change back. Press Ctrl+S to save.</li></ol>
+        <p class="about">If you remove Phase, everything you made with it stays and keeps working. New files are in Assets/Phase, in a folder with the name of your avatar. Ctrl+Z takes a new toggle out of your avatar again, but its animation files stay in Assets/Phase. The preview does not move PhysBones and does not run scripts. An animator that several avatars share changes for all of them.</p>
+        <dl class="plates"><div><dt>Version</dt><dd>1.0.0</dd></div><div><dt>Download</dt><dd>220 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Phase Animation Editor</dd></div></dl>
+      </div>
+      <figure><img src="assets/phase.png" width="600" height="620" loading="lazy" alt="The Phase window: an animation that moves a shirt through all colours, with the avatar on top and a timeline with coloured keys under it."><figcaption>an animation of a test avatar</figcaption></figure>
     </div>
   </section>
 

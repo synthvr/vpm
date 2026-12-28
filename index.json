@@ -240,6 +240,42 @@
           "documentationUrl": "https://synthvr.github.io/vpm/#sector",
           "vpmDependencies": {},
           "zipSHA256": "eaf1aa3a289e96a1ca53e3ad18a4b7749c087928b70a5e2ad2851edde5cd9af5"
+        },
+        "2.0.0": {
+          "name": "dev.synthdesign.sector",
+          "displayName": "SECTOR Hierarchy",
+          "version": "2.0.0",
+          "unity": "2022.3",
+          "description": "Makes the Unity Hierarchy easier to read and to move around in, for avatars and worlds.",
+          "author": {
+            "name": "SYNTH",
+            "email": "synthvr@users.noreply.github.com",
+            "url": "https://www.instagram.com/synthvr/"
+          },
+          "url": "https://synthvr.github.io/vpm/packages/dev.synthdesign.sector-2.0.0.zip",
+          "documentationUrl": "https://synthvr.github.io/vpm/#sector",
+          "vpmDependencies": {},
+          "zipSHA256": "742076517ab833224eb9e85fa095abb2551db56196d56314deac2aa24f723986"
+        }
+      }
+    },
+    "dev.synthdesign.phase": {
+      "versions": {
+        "1.0.0": {
+          "name": "dev.synthdesign.phase",
+          "displayName": "PHASE Animation Editor",
+          "version": "1.0.0",
+          "unity": "2022.3",
+          "description": "Makes toggles, outfits, sliders and faces for avatars, and edits animators, animations and menus in one window.",
+          "author": {
+            "name": "SYNTH",
+            "email": "synthvr@users.noreply.github.com",
+            "url": "https://www.instagram.com/synthvr/"
+          },
+          "url": "https://synthvr.github.io/vpm/packages/dev.synthdesign.phase-1.0.0.zip",
+          "documentationUrl": "https://synthvr.github.io/vpm/#phase",
+          "vpmDependencies": {},
+          "zipSHA256": "6c6dfd7802ea41a4549dda80cf1b9b2a6aa698b24b462662b0423bef36c23ebe"
         }
       }
     }

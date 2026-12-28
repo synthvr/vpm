@@ -40,27 +40,37 @@ Your floors need colliders, because that is how the tool finds out where players
 
 ## SECTOR Hierarchy
 
-The bigger an avatar or a world gets, the harder it is to find anything in the Hierarchy. Sector shows with icons what every object is, and turns your avatars and main folders into coloured bars. Select an object and you see everything it is connected to: materials, animations, animator states, parameters, menu toggles, blend trees, PhysBones, contacts, constraints and Udon scripts. Blend trees, states, transitions, layers and parameters can be edited right next to the picture, and Sector tells you where something cannot work.
+The bigger an avatar or a world gets, the harder it is to find anything in the Hierarchy. Sector shows with icons what every object is, draws lines between them and turns your avatars and main folders into coloured bars. Small signs warn you about missing scripts, prefabs and links. A bar at the bottom takes you back, up and to your favourite objects.
 
-1. Open your avatar or world project in Unity.
-2. In the menu at the top, open Tools > SynthDesign > Sector Hierarchy. The Hierarchy has its icons and coloured bars right away.
-3. The list on the left holds the menu, the animator layers, the blend trees, all animations and the scripts. Click on anything to see its picture on the right.
-4. The animations can be filtered. "In this scene" is played by something in the open scene, "Elsewhere" only by another file of the project, "Not used" by no file at all. Sector cannot see animations that a script loads by name.
-5. Select an object to see what changes it on the left and what belongs to it on the right. "Show steps" draws the whole way from the menu to the object.
-6. Hold the mouse over a box to light up everything that belongs to it. Click on it to go there. The mouse wheel zooms and dragging moves the picture.
-7. The path above the picture shows where you are, for example avatar, animator, layer and state. Click on any part of it to go up. Without a selection you see the animator of your avatar.
-8. "<" and ">" take you through what you looked at. The button on the right opens the thing where Unity edits it. "Show all" zooms out to the whole picture.
-9. To edit a blend tree, open it from the list. The editor is next to the picture. You can change the parameter, add, remove and move animations, and set where each one plays. "Hide editor" gives the picture the whole page.
-10. To edit a layer, open it from the list. Click on a state or an arrow to change it, drag states to move them, and double click on a state to open it. Right click on a state to make a transition, then click on the state it should lead to. Right click on an empty place for a new state.
-11. To edit parameters and layers, open the animator itself, for example "FX" at the top of the Layers list. A new name for a parameter is used everywhere in that animator. Menus and parameter lists keep the old name, so change it there too.
-12. Ctrl+Z takes every change back. Press Ctrl+S to save.
-13. The Problems list shows what cannot work and why, for example a missing parameter, a transition that never happens or an animation for an object that is gone. Red means that it does not work, amber means that you should have a look. The same marks are in the lists and pictures.
-14. Right click on a box for more, such as copying the path an animation needs. You can also right click on an object in the Hierarchy and choose Sector > Show links.
-15. To find something, open the Find tab. Type a name or a component, or for example "shader:standard". The list next to it shows only objects with one component.
-16. Move the mouse over an object in the Hierarchy to see its components as small icons. A click on one opens it.
-17. To give an object its own colour and icon, hold Alt and click on it in the Hierarchy. "Pin" puts it into its own list on the left.
-18. In the Display tab you can switch every part on and off.
+1. Open your avatar or world project in Unity. The Hierarchy has its icons, lines and coloured bars right away.
+2. The bar at the bottom of the Hierarchy shows where the selected object is. Click on any part of it to go up. "<" and ">" take you back and forward through what you selected.
+3. The star in the bar keeps the objects you need often. It also lists what you selected before.
+4. Move the mouse over an object to see its components as small icons. Click on one to open it. Right click on it to always show it first or to hide it.
+5. Hold the mouse over a sign on the right to read what it means.
+6. To give an object its own colour, icon or bar, or a line above it, hold Alt and click on it.
+7. To find something, press the magnifier in the bar. Type a name or a component, or for example "shader:standard". The list under it shows only objects with one component.
+8. In the menu at the top, open Tools > SynthDesign > Sector Hierarchy and then the Display tab. There you can switch every part on and off, choose the row height and the indent, or start with the settings for worlds or avatars.
 
-If you remove Sector, your Hierarchy looks normal again. What you changed in your animators stays. Nothing of Sector itself is uploaded. When you open an animation and the Animator of your avatar is empty, Sector puts the matching controller on it, because the Animation window needs one. Ctrl+Z takes it off again.
+If you remove Sector, your Hierarchy looks normal again. It never changes your scene and nothing of it is uploaded.
 
-Sector cannot see what a script looks for by name while the world is running. "Nothing is connected to it" does not always mean that you can delete an object. An animator that several avatars share changes for all of them.
+Up to version 1.7 Sector also showed what is connected to what and edited animators. That is its own tool now, called Phase.
+
+## PHASE Animation Editor
+
+To make one toggle in Unity you need animations, an animator layer, a parameter and a menu entry, and all of them are in different windows. Phase makes them for you in one step. It also shows how everything on your avatar is connected, and you can edit all of it in the same window: animators, blend trees, animations, menus and parameters. Everything it makes are normal Unity and VRChat files, so they work without Phase too.
+
+1. Open your avatar project in Unity. In the menu at the top, open Tools > SynthDesign > Phase Animation Editor.
+2. To make something new, drag an object from the Hierarchy into the window, or select it and press "Create". Choose what you want, for example "On and off" or "Outfits". The picture on the right shows how it will look. Then press "Create" at the bottom.
+3. Press "Test" to try the menu of your avatar without uploading it. This happens on a copy, so your avatar stays the way it is.
+4. The list on the left holds the menu, the parameters, the animator layers, the blend trees and all animations. Click on anything to see it and to edit it on the right.
+5. Select an object in the Hierarchy to see what animates it. Click on a box to go there. "<" takes you back.
+6. In a layer, click on a state or an arrow to change it. Drag states to move them, hold Shift to choose several. Right click on a state to make a transition. You can drag animations onto the picture.
+7. An animation opens as a timeline with your avatar above it. Drag the white line to move through it. Type a number to set a key, drag keys to move them and press Del to delete them. "Show curves" shows how the values change.
+8. If you renamed or moved objects, their animations stop working. Select your avatar in the Hierarchy and press "Look for lost objects". Phase finds the new places where it can, and you choose the rest.
+9. To use a layer again on another avatar, press "Save as template" in the layer. "Add layer" in the animator of the other avatar lists it.
+10. The Problems list shows what cannot work and why. Red means that it does not work, amber means that you should have a look.
+11. Ctrl+Z takes every change back. Press Ctrl+S to save.
+
+If you remove Phase, everything you made with it stays and keeps working. New files are in Assets/Phase, in a folder with the name of your avatar.
+
+Ctrl+Z takes a new toggle out of your avatar again, but its animation files stay in Assets/Phase. The preview does not move PhysBones and does not run scripts. An animator that several avatars share changes for all of them.
