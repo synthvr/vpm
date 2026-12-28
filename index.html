@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SYNTH, tools for VRChat creators</title>
-<meta name="description" content="Four Unity tools for VRChat creators. Dead Angle makes worlds run better, Blackpoint fixes dark avatars, Sector makes the Hierarchy easier to use, Phase makes toggles and edits animations.">
+<meta name="description" content="Four Unity tools for VRChat creators. Dead Angle makes worlds run better, Blackpoint fixes dark avatars, Sector makes the Hierarchy easier to use, Phase sets up toggles and edits animations.">
 <meta name="theme-color" content="#101113">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,7 +14,7 @@
 *,::before,::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 1rem);text-size-adjust:100%}
 body{margin:0;background:var(--black);color:var(--white);font:1rem/1.5 Inter,system-ui,sans-serif;font-feature-settings:"ss01","cv11";letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:.2em}
 ::selection{background:var(--white);color:var(--black)}
@@ -50,13 +50,19 @@ h1{font-size:clamp(1.75rem,3.4vw,3rem);font-weight:700;line-height:1.04;letter-s
 .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:2rem clamp(2rem,6vw,6rem);align-items:start}
 .lede{font-size:clamp(1.3rem,2.3vw,2rem);font-weight:600;line-height:1.16;letter-spacing:-.02em;max-width:24em}
 .about{margin-top:1.25rem;max-width:36rem;color:var(--ghost)}
-.tool h3{margin-top:2rem;font-size:1.15rem;font-weight:700;letter-spacing:-.02em}
-.does{counter-reset:n;margin-top:.75rem;max-width:36rem}.does li{counter-increment:n;display:grid;grid-template-columns:2rem 1fr;padding:.7rem 0;border-top:1px solid var(--line)}.does li::before{content:counter(n);color:var(--steel);font-weight:700}
+.tool h3{margin-top:2.5rem;font-size:clamp(1.3rem,2.3vw,2rem);line-height:1.16;font-weight:700;letter-spacing:-.02em}
+.guide{margin-top:clamp(1.5rem,4vh,2.5rem)}
+.cards{counter-reset:n;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem clamp(1.5rem,3vw,3rem);margin-top:1rem}
+.cards li{counter-increment:n;padding-top:.9rem;border-top:1px solid var(--line)}
+.tool h4{font-size:1rem;font-weight:700;letter-spacing:-.015em}ol.cards h4::before{content:counter(n);margin-right:.6rem;color:var(--steel)}
+.cards p,.foot p{margin-top:.4rem;max-width:34rem;color:var(--ghost);font-size:.9375rem}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.5rem clamp(1.5rem,3vw,3rem);margin-top:2.5rem;padding:1.25rem 1.4rem 1.4rem;border:1px solid var(--line)}
+.ai .cards{margin-top:2rem;grid-template-columns:repeat(4,minmax(0,1fr))}
 .plates{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:1.75rem;max-width:36rem;background:var(--line);border:1px solid var(--line)}
 .plates div{background:var(--black);padding:1rem 1.1rem 1.2rem}.plates .wide{grid-column:1/-1}
 dt{font-size:var(--xs);color:var(--steel);margin-bottom:.5rem}
 dd{font-size:clamp(1.4rem,3vw,2.5rem);font-weight:800;letter-spacing:-.03em;line-height:.95}.wide dd{font-size:1.05rem;font-weight:600;letter-spacing:-.02em;line-height:1.3}
-figure{margin:0;border:1px solid var(--line)}figcaption{padding:.55rem .75rem;border-top:1px solid var(--line);font-size:var(--xs);font-weight:500;color:var(--steel)}
+figure{margin:0;justify-self:start;border:1px solid var(--line)}figcaption{padding:.55rem .75rem;border-top:1px solid var(--line);font-size:var(--xs);font-weight:500;color:var(--steel)}
 
 .rift{position:relative;height:clamp(8rem,24vh,15rem);overflow:hidden;font-size:clamp(3rem,9vw,9rem);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(to bottom right,var(--black) 0 45%,var(--white) 45.1%)}
 .rift span{white-space:nowrap;color:#808080;mix-blend-mode:difference;transform:translateX(var(--x,0))}
@@ -73,6 +79,8 @@ code{font:500 var(--sm)/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhe
 
 footer{padding:2rem var(--pad)}footer img{width:80px}
 @media(max-width:860px){.body,.steps li{grid-template-columns:minmax(0,1fr)}.cut{clip-path:polygon(70% 0,100% 0,100% 100%,20% 100%)}}
+@media(max-width:1000px){.cards,.ai .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cards,.ai .cards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.bar li a{padding:.6rem .3rem;font-size:.72rem;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
 </style>
@@ -81,7 +89,7 @@ footer{padding:2rem var(--pad)}footer img{width:80px}
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a href="#top" aria-label="SYNTH, back to top"><img src="assets/logo.svg" alt="" width="105" height="58"></a>
-  <nav aria-label="Main"><ul><li><a href="#dead-angle">Dead Angle</a></li><li><a href="#blackpoint">Blackpoint</a></li><li><a href="#sector">Sector</a></li><li><a href="#phase">Phase</a></li><li><a href="#install">Install</a></li></ul></nav>
+  <nav aria-label="Main"><ul><li><a href="#ai">AI</a></li><li><a href="#dead-angle">Dead Angle</a></li><li><a href="#blackpoint">Blackpoint</a></li><li><a href="#sector">Sector</a></li><li><a href="#phase">Phase</a></li><li><a href="#install">Install</a></li></ul></nav>
 </header>
 <main id="main">
   <section class="hero" id="top">
@@ -90,9 +98,16 @@ footer{padding:2rem var(--pad)}footer img{width:80px}
     <canvas class="grain" aria-hidden="true"></canvas>
     <div class="copy">
       <h1>tools for VRChat creators.</h1>
-      <p class="sub">find what players never see and where they turn black, keep your Hierarchy tidy, and make toggles in one step. for Unity 2022.3.</p>
+      <p class="sub">find what players never see and where they turn black, keep your Hierarchy tidy, and skip the repetitive part of toggles. for Unity 2022.3.</p>
+      <p class="sub">generative AI was used in the completion of these tools. <a href="#ai">read more</a></p>
       <div class="row"><a class="btn" href="vcc://vpm/addRepo?url=https%3A%2F%2Fsynthvr.github.io%2Fvpm%2Findex.json">Add to VCC</a><a class="btn ghost" href="#dead-angle">see the tools</a></div>
     </div>
+  </section>
+
+  <section class="tool ai" id="ai">
+    <h2 class="title">About AI</h2>
+    <p class="lede">no AI in art. but why not make our life a little easier.</p>
+    <ul class="cards"><li><h4>full transparency</h4><p>Generative AI was used in the completion of these tools. I believe in full transparency and I think we should all practice it, so it stands right here at the top.</p></li><li><h4>what the tools do</h4><p>These tools do the repetitive work that simply has to get done. They make no art and never change the look of your avatar or world by themselves. No AI runs inside of them, and they leave no trace of themselves in what you export or upload.</p></li><li><h4>pick up the brush</h4><p>You need to know what you are doing. Please learn to do these things by hand before you use any tool that makes them faster, this one or any other. The best practice will always be to pick up the brush yourself.</p></li><li><h4>be kind</h4><p>The world is changing a lot. Let's use that to make our lives easier, not harder, and less hateful.</p></li></ul>
   </section>
 
   <section class="tool" id="dead-angle">
@@ -101,13 +116,12 @@ footer{padding:2rem var(--pad)}footer img{width:80px}
       <div>
         <p class="lede">stop drawing what nobody can see.</p>
         <p class="about">Unity normally draws things even when they are hidden behind a wall. Occlusion culling stops that, so your world runs better. Dead Angle sets it up, bakes it and checks that nothing disappears that players should see.</p>
-        <h3>how to use it</h3>
-        <ol class="does"><li>Open your world in Unity and save it.</li><li>In the menu at the top, open Tools &gt; SynthDesign &gt; Dead Angle Occlusion Culling.</li><li>Press "Set up, bake and check" and wait. Big worlds take longer.</li><li>Read the text above the buttons. If it says nothing visible goes missing, you are done.</li><li>If something does go missing, the Bake tab lists it. Click it to see where it is. Then search for the object in the Objects tab, set it to "Left alone" and press the white button again.</li><li>Save and upload your world as usual.</li></ol>
-        <p class="about">To take it all out again, open the Clean up tab and press "Reset occlusion". Your floors need colliders, because that is how the tool finds out where players can stand.</p>
         <dl class="plates"><div><dt>Version</dt><dd>1.7.1</dd></div><div><dt>Download</dt><dd>60 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Dead Angle Occlusion Culling</dd></div></dl>
       </div>
       <figure><img src="assets/dead-angle.png" width="480" height="588" loading="lazy" alt="The Dead Angle window: two rooms as cut-open 3D models, the result of the check, and a list of objects with their roles."><figcaption>a test scene with two rooms, after the check</figcaption></figure>
     </div>
+    <div class="guide"><h3>how to use it</h3><ol class="cards"><li><h4>Open the window</h4><p>Open your world in Unity and save it. Then open Tools &gt; SynthDesign &gt; Dead Angle Occlusion Culling in the menu at the top.</p></li><li><h4>Press one button</h4><p>Press "Set up, bake and check" and wait. Big worlds take longer.</p></li><li><h4>Read the result</h4><p>It is written above the buttons. If it says nothing visible goes missing, you are done.</p></li><li><h4>Fix what goes missing</h4><p>The Bake tab lists it. Click it to see where it is. Search for the object in the Objects tab, set it to "Left alone" and press the white button again.</p></li><li><h4>Upload</h4><p>Save and upload your world as usual.</p></li></ol></div>
+    <div class="foot"><div><h4>taking it out</h4><p>To take it all out again, open the Clean up tab and press "Reset occlusion".</p></div><div><h4>good to know</h4><p>Your floors need colliders, because that is how the tool finds out where players can stand.</p></div></div>
   </section>
 
   <section class="tool" id="blackpoint">
@@ -116,13 +130,12 @@ footer{padding:2rem var(--pad)}footer img{width:80px}
       <div>
         <p class="lede">find the places where avatars turn black.</p>
         <p class="about">Baked light only works on things that never move. Avatars get their light from light probes instead. Where probes are missing, avatars look wrong or turn black. Blackpoint shows you those places and adds the probes for you.</p>
-        <h3>how to use it</h3>
-        <ol class="does"><li>Bake your lighting once, the way you always do.</li><li>In the menu at the top, open Tools &gt; SynthDesign &gt; Blackpoint Avatar Lighting.</li><li>Press "Check". The floor in the Scene view gets colours. Green is fine, amber is too dark, red has no light probes nearby.</li><li>If you see red, press "Place probes". It lays an even grid of light probes. Probes you placed yourself stay.</li><li>Bake your lighting again and press "Check" again.</li><li>If a place is still amber, there is not enough light there. Add a light, or move the slider down if it is meant to be dark.</li><li>Save and upload your world as usual.</li></ol>
-        <p class="about">To take the new probes out again, press Ctrl+Z or delete the object "Light Probes (grid)" and bake again. Your floors need colliders, because that is how the tool finds out where players can stand.</p>
         <dl class="plates"><div><dt>Version</dt><dd>1.2.1</dd></div><div><dt>Download</dt><dd>55 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Blackpoint Avatar Lighting</dd></div></dl>
       </div>
       <figure><img src="assets/blackpoint.png" width="480" height="504" loading="lazy" alt="The Blackpoint window: how many spots have no probes, are too dark, or have probes stuck in walls, each with a button to show the next one."><figcaption>a test scene where half the rooms have no light</figcaption></figure>
     </div>
+    <div class="guide"><h3>how to use it</h3><ol class="cards"><li><h4>Bake first</h4><p>Bake your lighting once, the way you always do. Then open Tools &gt; SynthDesign &gt; Blackpoint Avatar Lighting in the menu at the top.</p></li><li><h4>Press "Check"</h4><p>The floor in the Scene view gets colours. Green is fine, amber is too dark, red has no light probes nearby.</p></li><li><h4>Fill the red places</h4><p>Press "Place probes". It lays an even grid of light probes. Probes you placed yourself stay.</p></li><li><h4>Bake and check again</h4><p>The new probes only work after you bake your lighting again.</p></li><li><h4>Look at the amber places</h4><p>There is not enough light there. Add a light, or move the slider down if it is meant to be dark.</p></li><li><h4>Upload</h4><p>Save and upload your world as usual.</p></li></ol></div>
+    <div class="foot"><div><h4>taking it out</h4><p>To take the new probes out again, press Ctrl+Z or delete the object "Light Probes (grid)" and bake again.</p></div><div><h4>good to know</h4><p>Your floors need colliders, because that is how the tool finds out where players can stand.</p></div></div>
   </section>
 
   <section class="tool" id="sector">
@@ -130,39 +143,27 @@ footer{padding:2rem var(--pad)}footer img{width:80px}
     <div class="body">
       <div>
         <p class="lede">find things in your Hierarchy again.</p>
-        <p class="about">The bigger an avatar or a world gets, the harder it is to find anything in the Hierarchy. Sector shows with icons what every object is, draws lines between them and turns your avatars and main folders into coloured bars. Small signs warn you about missing scripts, prefabs and links. A bar at the bottom takes you back, up and to your favourite objects.</p>
-        <h3>how to use it</h3>
-        <ol class="does"><li>Open your avatar or world project in Unity. The Hierarchy has its icons, lines and coloured bars right away.</li><li>The bar at the bottom of the Hierarchy shows where the selected object is. Click on any part of it to go up. "&lt;" and "&gt;" take you back and forward through what you selected.</li><li>The star in the bar keeps the objects you need often. It also lists what you selected before.</li><li>Move the mouse over an object to see its components as small icons. Click on one to open it. Right click on it to always show it first or to hide it.</li><li>Hold the mouse over a sign on the right to read what it means.</li><li>To give an object its own colour, icon or bar, or a line above it, hold Alt and click on it.</li><li>To find something, press the magnifier in the bar. Type a name or a component, or for example "shader:standard". The list under it shows only objects with one component.</li><li>In the menu at the top, open Tools &gt; SynthDesign &gt; Sector Hierarchy and then the Display tab. There you can switch every part on and off, choose the row height and the indent, or start with the settings for worlds or avatars.</li></ol>
-        <p class="about">If you remove Sector, your Hierarchy looks normal again. It never changes your scene and nothing of it is uploaded. Up to version 1.7 Sector also showed what is connected to what and edited animators. That is its own tool now, called Phase.</p>
+        <p class="about">The bigger an avatar or a world gets, the harder it is to find anything in the Hierarchy. Sector shows with icons what every object is, draws lines between them and turns your avatars and main folders into coloured bars. It works as soon as you open your project.</p>
         <dl class="plates"><div><dt>Version</dt><dd>2.0.0</dd></div><div><dt>Download</dt><dd>69 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Sector Hierarchy</dd></div></dl>
       </div>
       <figure><img src="assets/sector.png" width="480" height="392" loading="lazy" alt="The Unity Hierarchy with three coloured bars named Lobby, Club and Rooftop, icons for lights and sounds, small signs behind objects that are synced, static, switched off or not uploaded, and a bar at the bottom that shows where the selected object is."><figcaption>the Hierarchy of a test scene</figcaption></figure>
     </div>
+    <div class="guide"><h3>find your way</h3><ul class="cards"><li><h4>The bar at the bottom</h4><p>It shows where the selected object is. Click on any part of it to go up. "&lt;" and "&gt;" take you back and forward through what you selected.</p></li><li><h4>The star</h4><p>It keeps the objects you need often. It also lists what you selected before.</p></li><li><h4>The magnifier</h4><p>Type a name or a component, or for example "shader:standard". The list under it shows only objects with one component.</p></li></ul><h3>read a row</h3><ul class="cards"><li><h4>Component icons</h4><p>Move the mouse over an object to see its components. Click on one to open it. Right click on it to always show it first or to hide it.</p></li><li><h4>Signs on the right</h4><p>They warn you about missing scripts, prefabs and links, among other things. Hold the mouse over a sign to read what it means.</p></li></ul><h3>make it yours</h3><ul class="cards"><li><h4>One object</h4><p>Hold Alt and click on an object to give it its own colour, icon or bar, or a line above it.</p></li><li><h4>Everything</h4><p>Open Tools &gt; SynthDesign &gt; Sector Hierarchy and then the Display tab. Switch every part on or off, choose the row height and the indent, or start with the settings for worlds or avatars.</p></li></ul></div>
+    <div class="foot"><div><h4>taking it out</h4><p>If you remove Sector, your Hierarchy looks normal again. It never changes your scene and nothing of it is uploaded.</p></div><div><h4>good to know</h4><p>Up to version 1.7 Sector also showed what is connected to what and edited animators. That is its own tool now, called Phase.</p></div></div>
   </section>
 
   <section class="tool" id="phase">
     <h2 class="title">Phase</h2>
     <div class="body">
       <div>
-        <p class="lede">make a toggle in one step.</p>
-        <p class="about">To make one toggle in Unity you need animations, an animator layer, a parameter and a menu entry, and all of them are in different windows. Phase makes them for you in one step. It also shows how everything on your avatar is connected, and you can edit all of it in the same window: animators, blend trees, animations, menus and parameters. Everything it makes are normal Unity and VRChat files, so they work without Phase too.</p>
-        <h3>how to use it</h3>
-        <ol class="does"><li>Open your avatar project in Unity. In the menu at the top, open Tools &gt; SynthDesign &gt; Phase Animation Editor.</li><li>The tabs at the top are in the order you need them: Explore, Create, Edit, Test and Fix. What you selected stays selected when you change the tab.</li><li>Explore shows what is connected to what. Select an object in the Hierarchy or pick something from the list. The sentence above the picture tells you what changes it. Click on a box to go there, "&lt;" takes you back. Nothing can be changed by accident here.</li><li>Create makes something new. Drag an object from the Hierarchy into the window, or select it first. Choose what you want, for example "On and off" or "Outfits". The picture on the right shows how it will look. Then press "Create" at the bottom.</li><li>Edit changes what is there. Pick a layer, a blend tree, an animation, a menu or a parameter from the list. Its settings are on the right.</li><li>In a layer, click on a state or an arrow to change it. Drag states to move them, hold Shift to choose several. Right click on a state to make a transition. You can drag animations onto the picture.</li><li>An animation opens as a timeline with your avatar above it. Drag the white line to move through it. Type a number to set a key, drag keys to move them and press Del to delete them. "Show curves" shows how the values change.</li><li>Test lets you try the menu of your avatar without uploading it. This happens on a copy, so your avatar stays the way it is.</li><li>Fix lists what cannot work and why. Red means that it does not work, amber means that you should have a look. Next to it are the objects your animations lost because they were renamed or moved. Phase finds the new places where it can, and you choose the rest.</li><li>To use a layer again on another avatar, press "Save as template" in the layer. "Add layer" in the animator of the other avatar lists it.</li><li>Ctrl+Z takes every change back. Press Ctrl+S to save.</li></ol>
-        <p class="about">If you remove Phase, everything you made with it stays and keeps working. New files are in Assets/Animations, in a folder with the name of your avatar. Ctrl+Z takes a new toggle out of your avatar again, but its animation files stay in that folder. Version 1.0 used the folder Assets/Phase. You can rename it in Unity and everything keeps working. The preview does not move PhysBones and does not run scripts. An animator that several avatars share changes for all of them.</p>
-        <dl class="plates"><div><dt>Version</dt><dd>1.1.0</dd></div><div><dt>Download</dt><dd>223 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Phase Animation Editor</dd></div></dl>
+        <p class="lede">skip the repetitive part of making a toggle.</p>
+        <p class="about">To make one toggle in Unity you need animations, an animator layer, a parameter and a menu entry, and all of them are in different windows. Phase does that repetitive part for you and shows you every piece it makes. You can look at and change everything in the same window. It makes normal Unity and VRChat files, so they work without Phase too.</p>
+        <dl class="plates"><div><dt>Version</dt><dd>1.2.0</dd></div><div><dt>Download</dt><dd>226 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Phase Animation Editor</dd></div></dl>
       </div>
-      <figure><img src="assets/phase.png" width="600" height="620" loading="lazy" alt="The Phase window with its tabs Explore, Create, Edit, Test and Fix. The Test tab is open: the menu of an avatar on the left, a copy of the avatar on the right."><figcaption>trying the menu of a test avatar</figcaption></figure>
+      <figure><img src="assets/phase.png" width="600" height="620" loading="lazy" alt="The Phase window with its tabs Explore, Set up, Edit, Test and Fix. The Test tab is open: the menu of an avatar on the left, a copy of the avatar on the right."><figcaption>trying the menu of a test avatar</figcaption></figure>
     </div>
-  </section>
-
-  <section class="tool" id="ai">
-    <h2 class="title">About AI</h2>
-    <div>
-      <p class="lede">no AI in art. but why not make our life a little easier.</p>
-      <p class="about">To be open about it: the code of these tools was partly made with generative AI.</p>
-      <p class="about">The tools are here to save you time on work that simply has to get done. They do not make art, and they never change the look of your avatar or world by themselves. They only do what you tell them to. No AI runs inside of them, and they leave no trace of themselves in what you export or upload.</p>
-      <p class="about">You still need to know what you are doing. Please learn how to do these things by hand before you use any tool that makes them faster, this one or any other.</p>
-    </div>
+    <div class="guide"><h3>your first toggle</h3><ol class="cards"><li><h4>Open the window</h4><p>Open your avatar project in Unity. Then open Tools &gt; SynthDesign &gt; Phase Animation Editor in the menu at the top.</p></li><li><h4>Choose the object</h4><p>Select it in the Hierarchy, go to the Set up tab and choose "On and off". You can also drag it into the window.</p></li><li><h4>Read what it makes</h4><p>The list above the button shows every animation, layer, parameter and menu entry before anything is made. Then press "Set it up".</p></li><li><h4>Look inside</h4><p>Click on any part of the finished toggle to see how it works and to change it.</p></li><li><h4>Try it</h4><p>The Test tab runs the menu on a copy of your avatar, so you do not have to upload it first.</p></li><li><h4>Save</h4><p>Ctrl+S saves. Ctrl+Z takes back what you did.</p></li></ol><h3>the five tabs</h3><ul class="cards"><li><h4>Explore</h4><p>Pick an object or something from the list. The sentence above the picture tells you what changes it. Click on a box to go there. You cannot change anything by accident here.</p></li><li><h4>Set up</h4><p>Does the wiring for toggles, outfits, sliders and faces. The objects, materials, colours and values are yours.</p></li><li><h4>Edit</h4><p>Changes layers, blend trees, animations, menus and parameters. Drag states to move them, right click on one to make a transition. Animations open as a timeline with your avatar above it.</p></li><li><h4>Test</h4><p>Tries your menu, hand gestures and parameters on a copy. Your avatar stays the way it is.</p></li><li><h4>Fix</h4><p>Lists what cannot work and why, and the objects your animations lost because they were renamed or moved. Phase finds the new places where it can, and you choose the rest.</p></li></ul></div>
+    <div class="foot"><div><h4>taking it out</h4><p>If you remove Phase, everything you made with it stays and keeps working. New files are in Assets/Animations, in a folder with the name of your avatar.</p></div><div><h4>good to know</h4><p>Ctrl+Z takes a new toggle out of your avatar again, but its animation files stay in that folder. Version 1.0 used the folder Assets/Phase. You can rename it in Unity and everything keeps working. The preview does not move PhysBones and does not run scripts. An animator that several avatars share changes for all of them.</p></div></div>
   </section>
 
   <div class="rift" aria-hidden="true"><span style="--x:-3%">.//INSTALL .//INSTALL .//INSTALL .//INSTALL</span><span style="--x:-7%">.//INSTALL .//INSTALL .//INSTALL .//INSTALL</span><span style="--x:-1.6%">.//INSTALL .//INSTALL .//INSTALL .//INSTALL</span><canvas class="grain"></canvas></div>
