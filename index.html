@@ -1,221 +1,152 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SYNTH, tools for VRChat creators</title>
-<meta name="description" content="Four Unity tools for VRChat creators. Dead Angle makes worlds run better, Blackpoint fixes dark avatars, Sector makes the Hierarchy easier to use, Phase sets up toggles and edits animations.">
-<meta name="theme-color" content="#101113">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:Inter;src:url(assets/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--black:#101113;--graphite:#2a2d31;--steel:#8f9397;--white:#f5f5f5;--ghost:#b9bcbf;--line:rgba(245,245,245,.18);--pad:clamp(1rem,3vw,2.5rem);--bar:3.5rem;--xs:.75rem;--sm:.875rem}
-*,::before,::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 1rem);text-size-adjust:100%}
-body{margin:0;background:var(--black);color:var(--white);font:1rem/1.5 Inter,system-ui,sans-serif;font-feature-settings:"ss01","cv11";letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit;text-underline-offset:.2em}
-::selection{background:var(--white);color:var(--black)}
-:focus-visible{outline:2px solid currentcolor;outline-offset:3px}
-.skip{position:absolute;left:var(--pad);top:-4rem;z-index:9;background:var(--white);color:var(--black);padding:.5rem 1rem}.skip:focus{top:1rem}
-.grain{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.16;image-rendering:pixelated}
-.title,.stack,.rift{font-weight:900;text-transform:uppercase;letter-spacing:-.035em;line-height:.78}
-.title{font-size:clamp(2.6rem,11vw,11rem)}
-.title::before{content:".//";content:".//" / "";letter-spacing:-.05em;margin-right:.04em;color:var(--steel)}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:.85rem 1.3rem;border:1px solid var(--white);background:var(--white);color:var(--black);font:600 var(--sm)/1.5 Inter,system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer}
-.btn:hover,.btn:focus-visible{background:var(--black);color:var(--white)}
-.ghost{background:var(--black);color:var(--white)}.ghost:hover,.ghost:focus-visible{background:var(--white);color:var(--black)}
-
-.bar{position:fixed;inset:0 0 auto;z-index:5;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--pad);background:var(--black);border-bottom:1px solid var(--line)}
-.bar img{width:58px}.bar ul{display:flex}
-.bar li a{display:block;padding:.6rem;font-size:var(--xs);font-weight:500;color:var(--ghost);text-decoration:none}.bar li a:hover{color:var(--white)}
-
-.hero{position:relative;height:100svh;min-height:38rem;max-height:70rem;overflow:hidden}
-.stack{position:absolute;left:-.04em;top:calc(var(--bar) + .5rem);font-size:clamp(5rem,min(21vw,23svh),24rem)}
-.stack span{display:block;transform:translateX(var(--x,0));animation:slam .5s steps(5) var(--d,0s) both}
-@keyframes slam{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0)}}
-.cut{position:absolute;inset:var(--bar) 0 0;clip-path:polygon(62% 0,100% 0,100% 100%,34% 100%);background:var(--black);animation:cut .7s steps(7) .3s both}
-@keyframes cut{0%{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}}
-.cut canvas{width:100%;height:100%}
-.copy{position:absolute;left:0;bottom:0;z-index:2;width:min(100%,38rem);padding:1.75rem var(--pad) var(--pad);background:var(--black);border:solid var(--line);border-width:1px 1px 0 0}
-h1{font-size:clamp(1.75rem,3.4vw,3rem);font-weight:700;line-height:1.04;letter-spacing:-.02em}
-.sub{margin-top:.9rem;color:var(--ghost);font-size:var(--sm)}
-.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
-
-.tool{padding:clamp(4rem,10vh,6rem) var(--pad)}
-.tool+.tool{border-top:1px solid var(--line)}
-.tool .title{margin-bottom:clamp(2rem,5vh,3rem)}
-.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:2rem clamp(2rem,6vw,6rem);align-items:start}
-.lede{font-size:clamp(1.3rem,2.3vw,2rem);font-weight:600;line-height:1.16;letter-spacing:-.02em;max-width:24em}
-.about{margin-top:1.25rem;max-width:36rem;color:var(--ghost)}
-.tool h3{margin-top:2.5rem;font-size:clamp(1.3rem,2.3vw,2rem);line-height:1.16;font-weight:700;letter-spacing:-.02em}
-.guide{margin-top:clamp(1.5rem,4vh,2.5rem)}
-.cards{counter-reset:n;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem clamp(1.5rem,3vw,3rem);margin-top:1rem}
-.cards li{counter-increment:n;padding-top:.9rem;border-top:1px solid var(--line)}
-.tool h4{font-size:1rem;font-weight:700;letter-spacing:-.015em}ol.cards h4::before{content:counter(n);margin-right:.6rem;color:var(--steel)}
-.cards p,.foot p{margin-top:.4rem;max-width:34rem;color:var(--ghost);font-size:.9375rem}
-.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.5rem clamp(1.5rem,3vw,3rem);margin-top:2.5rem;padding:1.25rem 1.4rem 1.4rem;border:1px solid var(--line)}
-.ai .cards{margin-top:2rem;grid-template-columns:repeat(4,minmax(0,1fr))}
-.plates{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:1.75rem;max-width:36rem;background:var(--line);border:1px solid var(--line)}
-.plates div{background:var(--black);padding:1rem 1.1rem 1.2rem}.plates .wide{grid-column:1/-1}
-dt{font-size:var(--xs);color:var(--steel);margin-bottom:.5rem}
-dd{font-size:clamp(1.4rem,3vw,2.5rem);font-weight:800;letter-spacing:-.03em;line-height:.95}.wide dd{font-size:1.05rem;font-weight:600;letter-spacing:-.02em;line-height:1.3}
-figure{margin:0;justify-self:start;border:1px solid var(--line)}figcaption{padding:.55rem .75rem;border-top:1px solid var(--line);font-size:var(--xs);font-weight:500;color:var(--steel)}
-
-.rift{position:relative;height:clamp(8rem,24vh,15rem);overflow:hidden;font-size:clamp(3rem,9vw,9rem);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(to bottom right,var(--black) 0 45%,var(--white) 45.1%)}
-.rift span{white-space:nowrap;color:#808080;mix-blend-mode:difference;transform:translateX(var(--x,0))}
-.rift span:nth-of-type(2){opacity:.6;filter:blur(2px)}.rift span:nth-of-type(3){opacity:.3}
-
-.install{background:var(--white);color:var(--black);padding:clamp(4rem,10vh,6rem) var(--pad)}
-.install .title::before{color:#777}
-.steps{margin-top:clamp(2rem,5vh,3rem);border-top:2px solid var(--black);border-bottom:2px solid var(--black)}
-.steps li{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:.75rem 1.5rem;align-items:center;padding:1.1rem .75rem}.steps li+li{border-top:1px solid var(--black)}
-.steps h3{font-size:clamp(1.4rem,3.4vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1}
-.install .btn{background:var(--black);color:var(--white);border-color:var(--black)}.install .btn:hover,.install .btn:focus-visible{background:var(--white);color:var(--black)}
-.link{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.9rem;font-size:var(--sm)}
-code{font:500 var(--sm)/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
-
-footer{padding:2rem var(--pad)}footer img{width:80px}
-@media(max-width:860px){.body,.steps li{grid-template-columns:minmax(0,1fr)}.cut{clip-path:polygon(70% 0,100% 0,100% 100%,20% 100%)}}
-@media(max-width:1000px){.cards,.ai .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.cards,.ai .cards{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.bar li a{padding:.6rem .3rem;font-size:.72rem;white-space:nowrap}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SYNTH, tools for VRChat creators</title>
+  <meta name="description" content="Unity editor tools for VRChat creators: verified occlusion culling, light probe checks, a readable Hierarchy, and an animation editor for state machines, blend trees, curves and expression menus.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101113">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <a href="#top" aria-label="SYNTH, back to top"><img src="assets/logo.svg" alt="" width="105" height="58"></a>
-  <nav aria-label="Main"><ul><li><a href="#ai">AI</a></li><li><a href="#dead-angle">Dead Angle</a></li><li><a href="#blackpoint">Blackpoint</a></li><li><a href="#sector">Sector</a></li><li><a href="#phase">Phase</a></li><li><a href="#install">Install</a></li></ul></nav>
-</header>
-<main id="main">
-  <section class="hero" id="top">
-    <div class="stack" aria-hidden="true"><span style="color:#1d1f22">Tools</span><span style="color:#2a2d31;filter:blur(3px);--x:1.8%;--d:.07s">Tools</span><span style="color:#8f9397;--x:-3.1%;--d:.14s">Tools</span><span style="color:#b9bcbf;--x:-4.3%;--d:.21s">Tools</span><span style="color:#2a2d31;filter:blur(2px);--x:-3.8%;--d:.28s">Tools</span><span style="color:#1d1f22;--x:-4.1%;--d:.35s">Tools</span></div>
-    <div class="cut" aria-hidden="true"><canvas id="dust"></canvas></div>
-    <canvas class="grain" aria-hidden="true"></canvas>
-    <div class="copy">
-      <h1>tools for VRChat creators.</h1>
-      <p class="sub">find what players never see and where they turn black, keep your Hierarchy tidy, and skip the repetitive part of toggles. for Unity 2022.3.</p>
-      <p class="sub">generative AI was used in the completion of these tools. <a href="#ai">read more</a></p>
-      <div class="row"><a class="btn" href="vcc://vpm/addRepo?url=https%3A%2F%2Fsynthvr.github.io%2Fvpm%2Findex.json">Add to VCC</a><a class="btn ghost" href="#dead-angle">see the tools</a></div>
-    </div>
-  </section>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <section class="tool ai" id="ai">
-    <h2 class="title">About AI</h2>
-    <p class="lede">no AI in art. but why not make our life a little easier.</p>
-    <ul class="cards"><li><h4>full transparency</h4><p>Generative AI was used in the completion of these tools. I believe in full transparency and I think we should all practice it, so it stands right here at the top.</p></li><li><h4>what the tools do</h4><p>These tools do the repetitive work that simply has to get done. They make no art and never change the look of your avatar or world by themselves. No AI runs inside of them, and they leave no trace of themselves in what you export or upload.</p></li><li><h4>pick up the brush</h4><p>You need to know what you are doing. Please learn to do these things by hand before you use any tool that makes them faster, this one or any other. The best practice will always be to pick up the brush yourself.</p></li><li><h4>be kind</h4><p>The world is changing a lot. Let's use that to make our lives easier, not harder, and less hateful.</p></li></ul>
-  </section>
+  <header class="bar">
+    <a class="bar__logo" href="#top" aria-label="SYNTH, back to top"><img src="assets/logo.svg" alt="" width="105" height="58"></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#ai">AI</a></li>
+        <li><a href="#dead-angle">Dead Angle</a></li>
+        <li><a href="#blackpoint">Blackpoint</a></li>
+        <li><a href="#sector">Sector</a></li>
+        <li><a href="#phase">Phase</a></li>
+        <li><a href="#install">Install</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <section class="tool" id="dead-angle">
-    <h2 class="title">Dead Angle</h2>
-    <div class="body">
-      <div>
-        <p class="lede">stop drawing what nobody can see.</p>
-        <p class="about">Unity normally draws things even when they are hidden behind a wall. Occlusion culling stops that, so your world runs better. Dead Angle sets it up, bakes it and checks that nothing disappears that players should see.</p>
-        <dl class="plates"><div><dt>Version</dt><dd>1.7.1</dd></div><div><dt>Download</dt><dd>60 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Dead Angle Occlusion Culling</dd></div></dl>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__stack" aria-hidden="true"><span>TOOLS</span><span>TOOLS</span><span>TOOLS</span><span>TOOLS</span><span>TOOLS</span><span>TOOLS</span></div>
+      <div class="hero__cut"><canvas class="hero__dust" aria-hidden="true"></canvas></div>
+      <div class="mosaic mosaic--hero" aria-hidden="true"></div>
+      <p class="hero__now" aria-hidden="true"><span class="hero__now-line"></span><span class="hero__now-work"></span></p>
+      <canvas class="grain" aria-hidden="true"></canvas>
+      <div class="hero__copy">
+        <h1 id="hero-title">tools for VRChat creators.</h1>
+        <p class="hero__sub">occlusion culling, light probes, the Hierarchy and avatar animation. editor tools for Unity 2022.3.</p>
+        <p class="hero__sub">generative AI was used in the completion of these tools. <a href="#ai">read more</a></p>
+        <div class="hero__actions"><a class="btn" href="vcc://vpm/addRepo?url=https%3A%2F%2Fsynthvr.github.io%2Fvpm%2Findex.json">Add to VCC</a><a class="btn btn--ghost" href="#tools">see the tools</a></div>
       </div>
-      <figure><img src="assets/dead-angle.png" width="480" height="588" loading="lazy" alt="The Dead Angle window: two rooms as cut-open 3D models, the result of the check, and a list of objects with their roles."><figcaption>a test scene with two rooms, after the check</figcaption></figure>
-    </div>
-    <div class="guide"><h3>how to use it</h3><ol class="cards"><li><h4>Open the window</h4><p>Open your world in Unity and save it. Then open Tools &gt; SynthDesign &gt; Dead Angle Occlusion Culling in the menu at the top.</p></li><li><h4>Press one button</h4><p>Press "Set up, bake and check" and wait. Big worlds take longer.</p></li><li><h4>Read the result</h4><p>It is written above the buttons. If it says nothing visible goes missing, you are done.</p></li><li><h4>Fix what goes missing</h4><p>The Bake tab lists it. Click it to see where it is. Search for the object in the Objects tab, set it to "Left alone" and press the white button again.</p></li><li><h4>Upload</h4><p>Save and upload your world as usual.</p></li></ol></div>
-    <div class="foot"><div><h4>taking it out</h4><p>To take it all out again, open the Clean up tab and press "Reset occlusion".</p></div><div><h4>good to know</h4><p>Your floors need colliders, because that is how the tool finds out where players can stand.</p></div></div>
-  </section>
+      <img class="hero__mark" src="assets/logo.svg" alt="" width="105" height="58">
+    </section>
 
-  <section class="tool" id="blackpoint">
-    <h2 class="title">Blackpoint</h2>
-    <div class="body">
-      <div>
-        <p class="lede">find the places where avatars turn black.</p>
-        <p class="about">Baked light only works on things that never move. Avatars get their light from light probes instead. Where probes are missing, avatars look wrong or turn black. Blackpoint shows you those places and adds the probes for you.</p>
-        <dl class="plates"><div><dt>Version</dt><dd>1.2.1</dd></div><div><dt>Download</dt><dd>55 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Blackpoint Avatar Lighting</dd></div></dl>
+    <section class="statement" aria-label="My view on AI">
+      <p class="statement__big">no AI in art. but why not make our life a little easier.</p>
+      <p class="statement__small">generative AI was used in the completion of these tools.</p>
+      <div class="mosaic mosaic--statement" aria-hidden="true"></div>
+    </section>
+
+    <section class="about" id="ai" aria-labelledby="ai-title">
+      <h2 id="ai-title" class="title">AI</h2>
+      <div class="about__text">
+        <p class="about__lede">generative AI was used in the completion of these tools. i believe in full transparency and i think we should all practice it, so it stands right here at the top.</p>
+        <p>these tools do the repetitive work that simply has to get done. they make no art and never change the look of your avatar or world by themselves. no AI runs inside of them, and they leave no trace of themselves in what you export or upload.</p>
+        <p>the world is changing a lot. let's use that to make our lives easier, not harder, and less hateful.</p>
       </div>
-      <figure><img src="assets/blackpoint.png" width="480" height="504" loading="lazy" alt="The Blackpoint window: how many spots have no probes, are too dark, or have probes stuck in walls, each with a button to show the next one."><figcaption>a test scene where half the rooms have no light</figcaption></figure>
-    </div>
-    <div class="guide"><h3>how to use it</h3><ol class="cards"><li><h4>Bake first</h4><p>Bake your lighting once, the way you always do. Then open Tools &gt; SynthDesign &gt; Blackpoint Avatar Lighting in the menu at the top.</p></li><li><h4>Press "Check"</h4><p>The floor in the Scene view gets colours. Green is fine, amber is too dark, red has no light probes nearby.</p></li><li><h4>Fill the red places</h4><p>Press "Place probes". It lays an even grid of light probes. Probes you placed yourself stay.</p></li><li><h4>Bake and check again</h4><p>The new probes only work after you bake your lighting again.</p></li><li><h4>Look at the amber places</h4><p>There is not enough light there. Add a light, or move the slider down if it is meant to be dark.</p></li><li><h4>Upload</h4><p>Save and upload your world as usual.</p></li></ol></div>
-    <div class="foot"><div><h4>taking it out</h4><p>To take the new probes out again, press Ctrl+Z or delete the object "Light Probes (grid)" and bake again.</p></div><div><h4>good to know</h4><p>Your floors need colliders, because that is how the tool finds out where players can stand.</p></div></div>
-  </section>
-
-  <section class="tool" id="sector">
-    <h2 class="title">Sector</h2>
-    <div class="body">
-      <div>
-        <p class="lede">find things in your Hierarchy again.</p>
-        <p class="about">The bigger an avatar or a world gets, the harder it is to find anything in the Hierarchy. Sector shows with icons what every object is, draws lines between them and turns your avatars and main folders into coloured bars. It works as soon as you open your project.</p>
-        <dl class="plates"><div><dt>Version</dt><dd>2.0.0</dd></div><div><dt>Download</dt><dd>69 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Sector Hierarchy</dd></div></dl>
+      <div class="about__why">
+        <h3 class="about__q">pick up the brush</h3>
+        <p>you need to know what you are doing. please learn to do these things by hand before you use any tool that makes them faster, this one or any other. the best practice will always be to pick up the brush yourself.</p>
       </div>
-      <figure><img src="assets/sector.png" width="480" height="392" loading="lazy" alt="The Unity Hierarchy with three coloured bars named Lobby, Club and Rooftop, icons for lights and sounds, small signs behind objects that are synced, static, switched off or not uploaded, and a bar at the bottom that shows where the selected object is."><figcaption>the Hierarchy of a test scene</figcaption></figure>
-    </div>
-    <div class="guide"><h3>find your way</h3><ul class="cards"><li><h4>The bar at the bottom</h4><p>It shows where the selected object is. Click on any part of it to go up. "&lt;" and "&gt;" take you back and forward through what you selected.</p></li><li><h4>The star</h4><p>It keeps the objects you need often. It also lists what you selected before.</p></li><li><h4>The magnifier</h4><p>Type a name or a component, or for example "shader:standard". The list under it shows only objects with one component.</p></li></ul><h3>read a row</h3><ul class="cards"><li><h4>Component icons</h4><p>Move the mouse over an object to see its components. Click on one to open it. Right click on it to always show it first or to hide it.</p></li><li><h4>Signs on the right</h4><p>They warn you about missing scripts, prefabs and links, among other things. Hold the mouse over a sign to read what it means.</p></li></ul><h3>make it yours</h3><ul class="cards"><li><h4>One object</h4><p>Hold Alt and click on an object to give it its own colour, icon or bar, or a line above it.</p></li><li><h4>Everything</h4><p>Open Tools &gt; SynthDesign &gt; Sector Hierarchy and then the Display tab. Switch every part on or off, choose the row height and the indent, or start with the settings for worlds or avatars.</p></li></ul></div>
-    <div class="foot"><div><h4>taking it out</h4><p>If you remove Sector, your Hierarchy looks normal again. It never changes your scene and nothing of it is uploaded.</p></div><div><h4>good to know</h4><p>Up to version 1.7 Sector also showed what is connected to what and edited animators. That is its own tool now, called Phase.</p></div></div>
-  </section>
+    </section>
 
-  <section class="tool" id="phase">
-    <h2 class="title">Phase</h2>
-    <div class="body">
-      <div>
-        <p class="lede">skip the repetitive part of making a toggle.</p>
-        <p class="about">To make one toggle in Unity you need animations, an animator layer, a parameter and a menu entry, and all of them are in different windows. Phase does that repetitive part for you and shows you every piece it makes. You can look at and change everything in the same window. It makes normal Unity and VRChat files, so they work without Phase too.</p>
-        <dl class="plates"><div><dt>Version</dt><dd>1.2.0</dd></div><div><dt>Download</dt><dd>226 KB</dd></div><div class="wide"><dt>In Unity</dt><dd>Tools &gt; SynthDesign &gt; Phase Animation Editor</dd></div></dl>
+    <section class="tools" id="tools" aria-labelledby="tools-title">
+      <h2 id="tools-title" class="title">Tools</h2>
+      <table class="tooltable">
+        <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Area</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="#dead-angle">Dead Angle</a></th><td>Occlusion culling: static flags, bake values and occlusion areas, checked by comparing the rendered view</td><td>Worlds</td></tr>
+          <tr><th scope="row"><a href="#blackpoint">Blackpoint</a></th><td>Light probes: measures the baked light on avatars and fills the gaps</td><td>Worlds</td></tr>
+          <tr><th scope="row"><a href="#sector">Sector</a></th><td>Hierarchy: component icons, parent lines, warnings and search</td><td>Avatars and worlds</td></tr>
+          <tr><th scope="row"><a href="#phase">Phase</a></th><td>Animation editor: state machines, blend trees, curves, avatar masks, expression menus and synced parameters, with a live preview and error checks</td><td>Avatars</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="rift" data-word="DEAD ANGLE" aria-hidden="true"></div>
+
+    <section class="case" id="dead-angle" aria-labelledby="dead-angle-title">
+      <div class="case__head"><h2 id="dead-angle-title" class="title">Dead Angle</h2><p class="case__type">Unity editor tool for worlds</p></div>
+      <div class="case__body">
+        <div class="case__text"><p class="case__lede">occlusion culling that checks its own result.</p><p>Unity draws everything inside the camera frustum, also what is hidden behind a wall. occlusion culling skips it, but only with the right static flags, bake values and occlusion areas. get them wrong and objects vanish in front of players.</p><p>Dead Angle works them out from your scene and bakes. then it renders the scene from places where players can stand, once with culling and once without, and compares the two pictures. if something is missing, it bakes again with a finer smallest hole.</p><h3 class="case__sub">Taking it out</h3><p>to take it all out again, open the Clean up tab and press "Reset occlusion".</p><h3 class="case__sub">Good to know</h3><p>your floors need colliders, because that is how the tool finds out where players can stand.</p></div>
+        <dl class="plates"><div><dt>Version</dt><dd>1.7.1</dd></div><div><dt>Download</dt><dd>60&nbsp;KB</dd></div><div class="plates__wide"><dt>Sets up</dt><dd><ul class="plates__list"><li>Occluder and occludee flags</li><li>Smallest occluder</li><li>Smallest hole</li><li>Occlusion areas per room</li></ul></dd></div><div class="plates__wide"><dt>Checks</dt><dd><ul class="plates__list"><li>Missing objects</li><li>Draw calls saved</li></ul></dd></div></dl>
       </div>
-      <figure><img src="assets/phase.png" width="600" height="620" loading="lazy" alt="The Phase window with its tabs Explore, Set up, Edit, Test and Fix. The Test tab is open: the menu of an avatar on the left, a copy of the avatar on the right."><figcaption>trying the menu of a test avatar</figcaption></figure>
+      <div class="breakdown"><h3 class="breakdown__title">how to use it</h3><p class="breakdown__text"></p></div><div class="split"><div class="tile"><button type="button" data-large="Dead Angle, a test scene after the check" aria-label="View larger: Dead Angle, a test scene after the check"><span class="tile__media"><img src="assets/dead-angle.png" width="480" height="588" loading="lazy" decoding="async" alt="The Dead Angle window: two rooms as cut open 3D models, the result of the check, and a list of objects with their roles."></span><span class="tile__cap"><span>Dead Angle, a test scene after the check</span><span>Occlusion</span></span></button></div><ol class="notes"><li><h4>Open the window</h4><p>open your world and save it. then open Tools &gt; SynthDesign &gt; Dead Angle Occlusion Culling in the menu at the top.</p></li><li><h4>Set up, bake and check</h4><p>press the white button and wait. big worlds take longer.</p></li><li><h4>Read the result</h4><p>it is written above the buttons, together with the draw calls you save. if it says nothing visible goes missing, you are done.</p></li><li><h4>Fix what goes missing</h4><p>the Bake tab lists it. click it to see where it is. search for the object in the Objects tab, set it to "Left alone", so that it is neither occluder nor occludee, and press the white button again.</p></li><li><h4>Upload</h4><p>save and upload your world as usual. the baked data is part of the scene.</p></li></ol></div>
+    </section>
+
+    <div class="rift" data-word="BLACKPOINT" aria-hidden="true"></div>
+
+    <section class="case" id="blackpoint" aria-labelledby="blackpoint-title">
+      <div class="case__head"><h2 id="blackpoint-title" class="title">Blackpoint</h2><p class="case__type">Unity editor tool for worlds</p></div>
+      <div class="case__body">
+        <div class="case__text"><p class="case__lede">light probes where avatars really stand.</p><p>lightmaps only light static geometry. an avatar moves, so it gets its baked light from light probes. without probes nearby it takes the light of a place far away, which looks wrong or turns it black.</p><p>Blackpoint finds the floor players can stand on and reads the interpolated probe at chest height, 1.1 m above it. it compares the brightness with a limit you choose and looks for probes within 4 m. realtime and mixed lights count too, because they light avatars directly.</p><h3 class="case__sub">Taking it out</h3><p>to take the new probes out again, press Ctrl+Z or delete the object "Light Probes (grid)" and bake again.</p><h3 class="case__sub">Good to know</h3><p>your floors need colliders, because that is how the tool finds out where players can stand.</p></div>
+        <dl class="plates"><div><dt>Version</dt><dd>1.2.1</dd></div><div><dt>Download</dt><dd>55&nbsp;KB</dd></div><div class="plates__wide"><dt>Finds</dt><dd><ul class="plates__list"><li>Spots without probes</li><li>Spots that are too dark</li><li>Probes inside of walls</li><li>Probes that are not baked yet</li></ul></dd></div><div class="plates__wide"><dt>Adds</dt><dd><ul class="plates__list"><li>An even probe grid</li><li>Only where none are</li></ul></dd></div></dl>
+      </div>
+      <div class="breakdown"><h3 class="breakdown__title">how to use it</h3><p class="breakdown__text"></p></div><div class="split"><div class="tile"><button type="button" data-large="Blackpoint, a test scene with unlit rooms" aria-label="View larger: Blackpoint, a test scene with unlit rooms"><span class="tile__media"><img src="assets/blackpoint.png" width="480" height="504" loading="lazy" decoding="async" alt="The Blackpoint window: how many spots have no probes, are too dark, or have probes stuck in walls, each with a button to show the next one."></span><span class="tile__cap"><span>Blackpoint, a test scene with unlit rooms</span><span>Light probes</span></span></button></div><ol class="notes"><li><h4>Bake first</h4><p>bake your lighting once, the way you always do. then open Tools &gt; SynthDesign &gt; Blackpoint Avatar Lighting in the menu at the top.</p></li><li><h4>Press "Check"</h4><p>the floor in the Scene view gets colours. green is fine, amber is too dark, red has no light probes nearby.</p></li><li><h4>Fill the red places</h4><p>press "Place probes". it lays a light probe group as an even grid. probes you placed yourself stay, only those stuck in a wall are moved out of it.</p></li><li><h4>Bake and check again</h4><p>new probes hold no light until you bake again.</p></li><li><h4>Look at the amber places</h4><p>there are probes, but not enough light. add a light, or move the slider down if it is meant to be dark.</p></li><li><h4>Upload</h4><p>save and upload your world as usual.</p></li></ol></div>
+    </section>
+
+    <div class="rift" data-word="SECTOR" aria-hidden="true"></div>
+
+    <section class="case" id="sector" aria-labelledby="sector-title">
+      <div class="case__head"><h2 id="sector-title" class="title">Sector</h2><p class="case__type">Unity editor tool for avatars and worlds</p></div>
+      <div class="case__body">
+        <div class="case__text"><p class="case__lede">a Hierarchy you can read.</p><p>an avatar or a world quickly has thousands of objects, and the Hierarchy shows all of them as the same grey cube. Sector draws into the Hierarchy window of Unity itself, so you keep working where you always do.</p><p>it never touches your scene. colours, icons and settings are stored in the ProjectSettings folder, which is never uploaded.</p><h3 class="case__sub">Taking it out</h3><p>if you remove Sector, your Hierarchy looks normal again. it never changes your scene and nothing of it is uploaded.</p><h3 class="case__sub">Good to know</h3><p>up to version 1.7 Sector also showed what is connected to what and edited animators. that is its own tool now, called Phase.</p></div>
+        <dl class="plates"><div><dt>Version</dt><dd>2.0.0</dd></div><div><dt>Download</dt><dd>69&nbsp;KB</dd></div><div class="plates__wide"><dt>Shows</dt><dd><ul class="plates__list"><li>Component icons</li><li>Parent lines</li><li>Coloured bars</li><li>Missing scripts and prefabs</li></ul></dd></div><div class="plates__wide"><dt>Searches by</dt><dd><ul class="plates__list"><li>Name and component</li><li>Tag and layer</li><li>Shader</li><li>Material</li></ul></dd></div></dl>
+      </div>
+      <div class="breakdown"><h3 class="breakdown__title">find your way</h3><p class="breakdown__text">it works as soon as you open your project.</p></div><div class="split"><div class="tile"><button type="button" data-large="Sector, the Hierarchy of a test scene" aria-label="View larger: Sector, the Hierarchy of a test scene"><span class="tile__media"><img src="assets/sector.png" width="480" height="392" loading="lazy" decoding="async" alt="The Unity Hierarchy with three coloured bars named Lobby, Club and Rooftop, icons for lights and sounds, small signs behind objects, and a bar at the bottom that shows where the selected object is."></span><span class="tile__cap"><span>Sector, the Hierarchy of a test scene</span><span>Hierarchy</span></span></button></div><ul class="notes"><li><h4>The bar at the bottom</h4><p>it shows the path of the selected object. click on any part of it to go up. "&lt;" and "&gt;" take you back and forward through your selection.</p></li><li><h4>The star</h4><p>it keeps the objects you need often. it also lists what you selected before.</p></li><li><h4>The magnifier</h4><p>type a name or a component. with "shader:", "material:", "tag:" or "layer:" in front you find everything that uses it, for example "shader:standard".</p></li></ul></div><div class="breakdown"><h3 class="breakdown__title">read a row and make it yours</h3><p class="breakdown__text"></p></div><ul class="notes notes--two"><li><h4>Component icons</h4><p>move the mouse over an object to see its components. click on one to open it. right click on it to always show it first or to hide it.</p></li><li><h4>Signs on the right</h4><p>they warn you about missing scripts, missing prefabs and references that point to nothing. hold the mouse over a sign to read which one.</p></li><li><h4>One object</h4><p>hold Alt and click on an object to give it its own colour, icon or bar, or a line above it.</p></li><li><h4>Everything</h4><p>open Tools &gt; SynthDesign &gt; Sector Hierarchy and then the Display tab. switch every part on or off, choose the row height and the indent, or start with the settings for worlds or avatars.</p></li></ul>
+    </section>
+
+    <div class="rift" data-word="PHASE" aria-hidden="true"></div>
+
+    <section class="case" id="phase" aria-labelledby="phase-title">
+      <div class="case__head"><h2 id="phase-title" class="title">Phase</h2><p class="case__type">Unity editor tool for avatars</p></div>
+      <div class="case__body">
+        <div class="case__text"><p class="case__lede">an animation editor for avatars, in one window.</p><p>the animation of an avatar is spread over the Animator window, the Animation window, the Inspector and the expression assets of VRChat. Phase reads all of it as one system, shows how it is connected and lets you edit it in one place: layers, state machines, transitions, blend trees, curves, avatar masks, menus and synced parameters.</p><p>it works on the animators you already have, no matter how they were made. it saves normal Unity and VRChat assets, so everything works without Phase too.</p><h3 class="case__sub">Taking it out</h3><p>if you remove Phase, everything you made with it stays and keeps working. new files are in Assets/Animations, in a folder with the name of your avatar.</p><h3 class="case__sub">Good to know</h3><p>the preview does not move PhysBones and does not run scripts. an animator that several avatars share changes for all of them. Ctrl+Z takes a new setup out of your avatar again, but its animation files stay in the folder. version 1.0 used the folder Assets/Phase. you can rename it in Unity and everything keeps working.</p></div>
+        <dl class="plates"><div><dt>Version</dt><dd>1.2.0</dd></div><div><dt>Download</dt><dd>226&nbsp;KB</dd></div><div class="plates__wide"><dt>Animators</dt><dd><ul class="plates__list"><li>Layers and state machines</li><li>Transitions and conditions</li><li>State behaviours</li><li>Avatar masks</li></ul></dd></div><div class="plates__wide"><dt>Blend trees</dt><dd><ul class="plates__list"><li>1D</li><li>2D simple directional</li><li>2D freeform directional</li><li>2D freeform cartesian</li><li>Direct</li><li>Nested trees</li></ul></dd></div><div class="plates__wide"><dt>Animations</dt><dd><ul class="plates__list"><li>Keys, curves and tangents</li><li>Blendshapes</li><li>Material properties</li><li>Transforms</li></ul></dd></div><div class="plates__wide"><dt>VRChat</dt><dd><ul class="plates__list"><li>All playable layers</li><li>Expression menus</li><li>Synced parameters</li><li>Parameter drivers</li></ul></dd></div></dl>
+      </div>
+      <ul class="grid shots"><li class="tile"><button type="button" data-large="Phase, a 2D blend tree with its motions" aria-label="View larger: Phase, a 2D blend tree with its motions"><span class="tile__media"><img src="assets/phase-blend-tree.png" width="1180" height="760" loading="lazy" decoding="async" alt="A 2D blend tree in Phase: the tree with its five motions as a graph, and next to it the field with their positions, thresholds and speeds."></span><span class="tile__cap"><span>Phase, a 2D blend tree with its motions</span><span>Blend tree</span></span></button></li><li class="tile"><button type="button" data-large="Phase, animation curves with a live preview" aria-label="View larger: Phase, animation curves with a live preview"><span class="tile__media"><img src="assets/phase-curves.png" width="1180" height="760" loading="lazy" decoding="async" alt="Four colour curves of an animation in Phase, with the playhead at 0.4 seconds and a preview of the avatar above them."></span><span class="tile__cap"><span>Phase, animation curves with a live preview</span><span>Curves</span></span></button></li><li class="tile"><button type="button" data-large="Phase, a layer as a state machine" aria-label="View larger: Phase, a layer as a state machine"><span class="tile__media"><img src="assets/phase-layer.png" width="1180" height="760" loading="lazy" decoding="async" alt="An animator layer in Phase: Entry and Any State lead to two states, with the conditions on the arrows and the settings of the layer on the right."></span><span class="tile__cap"><span>Phase, a layer as a state machine</span><span>State machine</span></span></button></li><li class="tile"><button type="button" data-large="Phase, what a layer is started by and what it changes" aria-label="View larger: Phase, what a layer is started by and what it changes"><span class="tile__media"><img src="assets/phase-explore.png" width="1180" height="760" loading="lazy" decoding="async" alt="The Explore tab of Phase: two menu entries start the layer Outfit, which changes the objects Coat and Shirt."></span><span class="tile__cap"><span>Phase, what a layer is started by and what it changes</span><span>Connections</span></span></button></li></ul><div class="breakdown"><h3 class="breakdown__title">what you can edit</h3><p class="breakdown__text">every change can be undone with Ctrl+Z.</p></div><ul class="notes"><li><h4>State machines</h4><p>every layer opens as a graph. change conditions, exit time and transition duration, write defaults, layer weight, blending mode and avatar mask. select several states to change them together.</p></li><li><h4>Blend trees</h4><p>all five types, also nested. drag the motions in the 2D field or type exact positions, thresholds and speeds. spread the thresholds of a 1D tree evenly with one click.</p></li><li><h4>Animations</h4><p>a timeline with keys and curves, and your avatar above it. set tangents to smooth, linear or constant, copy keys, reverse an animation or change its length.</p></li><li><h4>Menus</h4><p>edit expression menus and submenus, with icons, toggles, buttons, radial and axis puppets.</p></li><li><h4>Parameters</h4><p>set type, default, saved and synced, and see how much of the 256 bits is used. a new name is changed in every animator, menu and parameter driver of the avatar.</p></li><li><h4>Layers across avatars</h4><p>copy a layer from another animator, or save it as a template. its states, blend trees and parameters come with it.</p></li></ul><div class="breakdown"><h3 class="breakdown__title">what it tells you</h3><p class="breakdown__text">it only reads here and changes nothing.</p></div><ul class="notes"><li><h4>Connections</h4><p>select an object, an animation or a parameter and see the whole chain: menu entry, parameter, transition, state, animation and the property it changes. PhysBones, contacts and VRCFury are included.</p></li><li><h4>Errors</h4><p>it finds missing parameters, conditions that can never be true, states nothing leads to, empty blend trees, blend trees driven by a Bool or Int, and animations of objects or blendshapes that are gone.</p></li><li><h4>Preview</h4><p>the Test tab runs your Base, Additive, Gesture and FX layers on a copy of your avatar. you control it with your own menu, hand gestures and parameters.</p></li></ul><div class="breakdown"><h3 class="breakdown__title">how to start</h3><p class="breakdown__text"></p></div><ol class="notes"><li><h4>Open the window</h4><p>open your avatar project. then open Tools &gt; SynthDesign &gt; Phase Animation Editor in the menu at the top.</p></li><li><h4>Explore</h4><p>select an object in the Hierarchy or pick something from the list. the sentence above the picture tells you what changes it. click on a box to go there.</p></li><li><h4>Edit</h4><p>press "Edit" to change what you are looking at. in a layer, right click on a state to make a transition. double click on a state to open its animation or blend tree.</p></li><li><h4>Test</h4><p>try the change on the copy, before you upload anything.</p></li><li><h4>Fix</h4><p>look at the errors. when an object was renamed or moved, its animation paths break. Phase finds the new place where it can, and you choose the rest.</p></li><li><h4>Set up</h4><p>for common setups, like an outfit or a radial puppet, this tab does the wiring. it lists every animation, layer, parameter and menu entry before it makes them, and you can open each one afterwards.</p></li></ol>
+    </section>
+
+    <div class="rift" data-word="INSTALL" aria-hidden="true"></div>
+
+    <section class="tools" id="install" aria-labelledby="install-title">
+      <h2 id="install-title" class="title">Install</h2>
+      <table class="tooltable">
+        <thead><tr><th scope="col">Step</th><th scope="col">What to do</th><th scope="col">Where</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Add the listing</th><td><a class="btn" href="vcc://vpm/addRepo?url=https%3A%2F%2Fsynthvr.github.io%2Fvpm%2Findex.json">Add to VCC</a><p class="link">If nothing happens, open Settings, Packages, Add Repository in VCC and paste this:</p><p class="link"><code id="url">https://synthvr.github.io/vpm/index.json</code><button class="btn btn--small" id="copy" type="button">Copy</button></p></td><td>Browser</td></tr>
+          <tr><th scope="row">Pick your tools</th><td>Press Manage Project on your project and add the ones you want.</td><td>VCC</td></tr>
+          <tr><th scope="row">Open them</th><td>They are in the menu under Tools &gt; SynthDesign.</td><td>Unity</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="foot"><p>Generative AI was used in the completion of these tools. They make no art, and no AI runs inside of them.</p></footer>
+
+  <dialog class="viewer is-logo" aria-labelledby="viewer-title">
+    <div class="viewer__stage"><img class="viewer__img" src="assets/logo.svg" alt=""></div>
+    <div class="viewer__bar">
+      <p id="viewer-title" class="viewer__title"></p>
+      <span class="viewer__pos"></span>
+      <button type="button" class="btn btn--small btn--ghost" data-step="-1">Previous</button>
+      <button type="button" class="btn btn--small btn--ghost" data-step="1">Next</button>
+      <button type="button" class="btn btn--small" data-close autofocus>Close</button>
     </div>
-    <div class="guide"><h3>your first toggle</h3><ol class="cards"><li><h4>Open the window</h4><p>Open your avatar project in Unity. Then open Tools &gt; SynthDesign &gt; Phase Animation Editor in the menu at the top.</p></li><li><h4>Choose the object</h4><p>Select it in the Hierarchy, go to the Set up tab and choose "On and off". You can also drag it into the window.</p></li><li><h4>Read what it makes</h4><p>The list above the button shows every animation, layer, parameter and menu entry before anything is made. Then press "Set it up".</p></li><li><h4>Look inside</h4><p>Click on any part of the finished toggle to see how it works and to change it.</p></li><li><h4>Try it</h4><p>The Test tab runs the menu on a copy of your avatar, so you do not have to upload it first.</p></li><li><h4>Save</h4><p>Ctrl+S saves. Ctrl+Z takes back what you did.</p></li></ol><h3>the five tabs</h3><ul class="cards"><li><h4>Explore</h4><p>Pick an object or something from the list. The sentence above the picture tells you what changes it. Click on a box to go there. You cannot change anything by accident here.</p></li><li><h4>Set up</h4><p>Does the wiring for toggles, outfits, sliders and faces. The objects, materials, colours and values are yours.</p></li><li><h4>Edit</h4><p>Changes layers, blend trees, animations, menus and parameters. Drag states to move them, right click on one to make a transition. Animations open as a timeline with your avatar above it.</p></li><li><h4>Test</h4><p>Tries your menu, hand gestures and parameters on a copy. Your avatar stays the way it is.</p></li><li><h4>Fix</h4><p>Lists what cannot work and why, and the objects your animations lost because they were renamed or moved. Phase finds the new places where it can, and you choose the rest.</p></li></ul></div>
-    <div class="foot"><div><h4>taking it out</h4><p>If you remove Phase, everything you made with it stays and keeps working. New files are in Assets/Animations, in a folder with the name of your avatar.</p></div><div><h4>good to know</h4><p>Ctrl+Z takes a new toggle out of your avatar again, but its animation files stay in that folder. Version 1.0 used the folder Assets/Phase. You can rename it in Unity and everything keeps working. The preview does not move PhysBones and does not run scripts. An animator that several avatars share changes for all of them.</p></div></div>
-  </section>
-
-  <div class="rift" aria-hidden="true"><span style="--x:-3%">.//INSTALL .//INSTALL .//INSTALL .//INSTALL</span><span style="--x:-7%">.//INSTALL .//INSTALL .//INSTALL .//INSTALL</span><span style="--x:-1.6%">.//INSTALL .//INSTALL .//INSTALL .//INSTALL</span><canvas class="grain"></canvas></div>
-
-  <section class="install" id="install">
-    <h2 class="title">Install</h2>
-    <ol class="steps">
-      <li><h3>add the listing</h3><div><a class="btn" href="vcc://vpm/addRepo?url=https%3A%2F%2Fsynthvr.github.io%2Fvpm%2Findex.json">Add to VCC</a>
-        <p class="link">Button does nothing? In VCC, open Settings, Packages, Add Repository and paste:</p>
-        <p class="link"><code id="url">https://synthvr.github.io/vpm/index.json</code><button class="btn" id="copy" type="button">Copy</button></p></div></li>
-      <li><h3>pick your tools</h3><p>In VCC, press Manage Project on your project and add the ones you want.</p></li>
-      <li><h3>open them</h3><p>In Unity, they are in the menu under Tools &gt; SynthDesign.</p></li>
-    </ol>
-  </section>
-</main>
-<footer><img src="assets/logo.svg" alt="SYNTH" width="105" height="58"></footer>
-<script>
-// Dust in the shape of a room cut open, like the model in Dead Angle.
-const dust = document.getElementById('dust');
-function draw() {
-  const w = dust.width = dust.clientWidth, h = dust.height = dust.clientHeight, c = dust.getContext('2d');
-  const small = w < 860, s = small ? w * .2 : Math.min(w * .135, h * .3), ox = w * (small ? .66 : .74), oy = h * (small ? .36 : .5) + s * .2;
-  const at = (x, y, z) => [ox + (x - z) * .866 * s, oy + (x + z) * .5 * s - y * s];
-  const r = Math.random, dot = (p, a) => { c.globalAlpha = a; c.fillRect(p[0], p[1], 1, 1); };
-  c.fillStyle = '#f5f5f5';
-  const n = small ? 40000 : 90000;
-  for (let i = 0; i < n; i++) {
-    const a = r() * 2 - 1, b = r() * 2 - 1, y = r() * .7, k = r();
-    if (k < .2) dot([r() * w, r() * h], r() * .3);                              // loose dust
-    else if (k < .55) dot(at(a, 0, b), .2 + .8 * Math.exp(-3 * ((a + .3) ** 2 + (b + .2) ** 2)));   // floor, with a pool of light
-    else if (k < .72) dot(at(a, y, -1), .5 * r() + .1);                        // back walls
-    else if (k < .86) dot(at(-1, y, b), .25 * r() + .05);
-    else if (k < .93) dot(at(.25, y * .8, b * .55 - .45), .8);                  // divider
-    else dot(at(-.55 + a * .18, .22, .35 + b * .4), .95);                       // stage
-  }
-}
-draw();
-let wait; addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(draw, 150); });
-
-for (const g of document.querySelectorAll('.grain')) {
-  g.width = Math.ceil(g.clientWidth / 2); g.height = Math.ceil(g.clientHeight / 2);
-  const c = g.getContext('2d'), d = c.createImageData(g.width, g.height);
-  for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.random() * 255; d.data[i + 3] = 255; }
-  c.putImageData(d, 0, 0);
-}
-
-const copy = document.getElementById('copy');
-copy.onclick = async () => {
-  try { await navigator.clipboard.writeText(document.getElementById('url').textContent); copy.textContent = 'Copied'; }
-  catch { getSelection().selectAllChildren(document.getElementById('url')); copy.textContent = 'Press Ctrl+C'; }
-  setTimeout(() => copy.textContent = 'Copy', 2000);
-};
-</script>
+  </dialog>
 </body>
 </html>

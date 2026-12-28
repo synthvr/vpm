@@ -54,7 +54,7 @@
           "displayName": "DEAD ANGLE Occlusion Culling",
           "version": "1.7.1",
           "unity": "2022.3",
-          "description": "Makes your world run better by not drawing what players cannot see. Sets up occlusion culling, bakes it and checks that nothing goes missing.",
+          "description": "Sets up, bakes and verifies occlusion culling. Picks the static flags, bake values and occlusion areas, then compares the view with culling on and off.",
           "author": {
             "name": "SYNTH",
             "email": "synthvr@users.noreply.github.com",
@@ -136,7 +136,7 @@
           "displayName": "BLACKPOINT Avatar Lighting",
           "version": "1.2.1",
           "unity": "2022.3",
-          "description": "Shows where avatars look too dark in your world and adds the light probes that are missing.",
+          "description": "Checks how baked light probes light an avatar everywhere players can stand, and adds the probes that are missing.",
           "author": {
             "name": "SYNTH",
             "email": "synthvr@users.noreply.github.com",
@@ -287,7 +287,7 @@
           "displayName": "SECTOR Hierarchy",
           "version": "2.0.0",
           "unity": "2022.3",
-          "description": "Makes the Unity Hierarchy easier to read and to move around in, with icons, lines, coloured bars and search. For avatars and worlds.",
+          "description": "Extends the Unity Hierarchy with component icons, parent lines, coloured bars, warning signs, a path bar and a search by component, tag, layer, shader or material.",
           "author": {
             "name": "SYNTH",
             "email": "synthvr@users.noreply.github.com",
@@ -339,7 +339,7 @@
           "displayName": "PHASE Animation Editor",
           "version": "1.2.0",
           "unity": "2022.3",
-          "description": "Shows what is connected to what on your avatar, does the repetitive part of toggles, outfits and sliders, and edits animators, animations and menus in one window.",
+          "description": "Animation editor for avatars: state machines, blend trees, animation curves, avatar masks, expression menus and synced parameters in one window, with a live preview and error checks.",
           "author": {
             "name": "SYNTH",
             "email": "synthvr@users.noreply.github.com",

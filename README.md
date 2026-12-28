@@ -20,15 +20,20 @@ The world is changing a lot. Let's use that to make our lives easier, not harder
 
 ## DEAD ANGLE Occlusion Culling
 
-Unity normally draws things even when they are hidden behind a wall. Occlusion culling stops that, so your world runs better. Dead Angle sets it up, bakes it and checks that nothing disappears that players should see.
+Unity draws everything inside the camera frustum, also what is hidden behind a wall. Occlusion culling skips it, but only with the right static flags, bake values and occlusion areas. Get them wrong and objects vanish in front of players.
+
+Dead Angle works them out from your scene and bakes. Then it renders the scene from places where players can stand, once with culling and once without, and compares the two pictures. If something is missing, it bakes again with a finer smallest hole.
+
+- Sets up: Occluder and occludee flags, Smallest occluder, Smallest hole, Occlusion areas per room
+- Checks: Missing objects, Draw calls saved
 
 ### How to use it
 
-1. Open the window. Open your world in Unity and save it. Then open Tools > SynthDesign > Dead Angle Occlusion Culling in the menu at the top.
-2. Press one button. Press "Set up, bake and check" and wait. Big worlds take longer.
-3. Read the result. It is written above the buttons. If it says nothing visible goes missing, you are done.
-4. Fix what goes missing. The Bake tab lists it. Click it to see where it is. Search for the object in the Objects tab, set it to "Left alone" and press the white button again.
-5. Upload. Save and upload your world as usual.
+1. Open the window. Open your world and save it. Then open Tools > SynthDesign > Dead Angle Occlusion Culling in the menu at the top.
+2. Set up, bake and check. Press the white button and wait. Big worlds take longer.
+3. Read the result. It is written above the buttons, together with the draw calls you save. If it says nothing visible goes missing, you are done.
+4. Fix what goes missing. The Bake tab lists it. Click it to see where it is. Search for the object in the Objects tab, set it to "Left alone", so that it is neither occluder nor occludee, and press the white button again.
+5. Upload. Save and upload your world as usual. The baked data is part of the scene.
 
 To take it all out again, open the Clean up tab and press "Reset occlusion".
 
@@ -36,15 +41,20 @@ Your floors need colliders, because that is how the tool finds out where players
 
 ## BLACKPOINT Avatar Lighting
 
-Baked light only works on things that never move. Avatars get their light from light probes instead. Where probes are missing, avatars look wrong or turn black. Blackpoint shows you those places and adds the probes for you.
+Lightmaps only light static geometry. An avatar moves, so it gets its baked light from light probes. Without probes nearby it takes the light of a place far away, which looks wrong or turns it black.
+
+Blackpoint finds the floor players can stand on and reads the interpolated probe at chest height, 1.1 m above it. It compares the brightness with a limit you choose and looks for probes within 4 m. Realtime and mixed lights count too, because they light avatars directly.
+
+- Finds: Spots without probes, Spots that are too dark, Probes inside of walls, Probes that are not baked yet
+- Adds: An even probe grid, Only where none are
 
 ### How to use it
 
 1. Bake first. Bake your lighting once, the way you always do. Then open Tools > SynthDesign > Blackpoint Avatar Lighting in the menu at the top.
 2. Press "Check". The floor in the Scene view gets colours. Green is fine, amber is too dark, red has no light probes nearby.
-3. Fill the red places. Press "Place probes". It lays an even grid of light probes. Probes you placed yourself stay.
-4. Bake and check again. The new probes only work after you bake your lighting again.
-5. Look at the amber places. There is not enough light there. Add a light, or move the slider down if it is meant to be dark.
+3. Fill the red places. Press "Place probes". It lays a light probe group as an even grid. Probes you placed yourself stay, only those stuck in a wall are moved out of it.
+4. Bake and check again. New probes hold no light until you bake again.
+5. Look at the amber places. There are probes, but not enough light. Add a light, or move the slider down if it is meant to be dark.
 6. Upload. Save and upload your world as usual.
 
 To take the new probes out again, press Ctrl+Z or delete the object "Light Probes (grid)" and bake again.
@@ -53,23 +63,25 @@ Your floors need colliders, because that is how the tool finds out where players
 
 ## SECTOR Hierarchy
 
-The bigger an avatar or a world gets, the harder it is to find anything in the Hierarchy. Sector shows with icons what every object is, draws lines between them and turns your avatars and main folders into coloured bars. It works as soon as you open your project.
+An avatar or a world quickly has thousands of objects, and the Hierarchy shows all of them as the same grey cube. Sector draws into the Hierarchy window of Unity itself, so you keep working where you always do.
+
+It never touches your scene. Colours, icons and settings are stored in the ProjectSettings folder, which is never uploaded.
+
+- Shows: Component icons, Parent lines, Coloured bars, Missing scripts and prefabs
+- Searches by: Name and component, Tag and layer, Shader, Material
 
 ### Find your way
 
-1. The bar at the bottom. It shows where the selected object is. Click on any part of it to go up. "<" and ">" take you back and forward through what you selected.
-2. The star. It keeps the objects you need often. It also lists what you selected before.
-3. The magnifier. Type a name or a component, or for example "shader:standard". The list under it shows only objects with one component.
+- The bar at the bottom. It shows the path of the selected object. Click on any part of it to go up. "<" and ">" take you back and forward through your selection.
+- The star. It keeps the objects you need often. It also lists what you selected before.
+- The magnifier. Type a name or a component. With "shader:", "material:", "tag:" or "layer:" in front you find everything that uses it, for example "shader:standard".
 
-### Read a row
+### Read a row and make it yours
 
-1. Component icons. Move the mouse over an object to see its components. Click on one to open it. Right click on it to always show it first or to hide it.
-2. Signs on the right. They warn you about missing scripts, prefabs and links, among other things. Hold the mouse over a sign to read what it means.
-
-### Make it yours
-
-1. One object. Hold Alt and click on an object to give it its own colour, icon or bar, or a line above it.
-2. Everything. Open Tools > SynthDesign > Sector Hierarchy and then the Display tab. Switch every part on or off, choose the row height and the indent, or start with the settings for worlds or avatars.
+- Component icons. Move the mouse over an object to see its components. Click on one to open it. Right click on it to always show it first or to hide it.
+- Signs on the right. They warn you about missing scripts, missing prefabs and references that point to nothing. Hold the mouse over a sign to read which one.
+- One object. Hold Alt and click on an object to give it its own colour, icon or bar, or a line above it.
+- Everything. Open Tools > SynthDesign > Sector Hierarchy and then the Display tab. Switch every part on or off, choose the row height and the indent, or start with the settings for worlds or avatars.
 
 If you remove Sector, your Hierarchy looks normal again. It never changes your scene and nothing of it is uploaded.
 
@@ -77,25 +89,39 @@ Up to version 1.7 Sector also showed what is connected to what and edited animat
 
 ## PHASE Animation Editor
 
-To make one toggle in Unity you need animations, an animator layer, a parameter and a menu entry, and all of them are in different windows. Phase does that repetitive part for you and shows you every piece it makes. You can look at and change everything in the same window. It makes normal Unity and VRChat files, so they work without Phase too.
+The animation of an avatar is spread over the Animator window, the Animation window, the Inspector and the expression assets of VRChat. Phase reads all of it as one system, shows how it is connected and lets you edit it in one place: layers, state machines, transitions, blend trees, curves, avatar masks, menus and synced parameters.
 
-### Your first toggle
+It works on the animators you already have, no matter how they were made. It saves normal Unity and VRChat assets, so everything works without Phase too.
 
-1. Open the window. Open your avatar project in Unity. Then open Tools > SynthDesign > Phase Animation Editor in the menu at the top.
-2. Choose the object. Select it in the Hierarchy, go to the Set up tab and choose "On and off". You can also drag it into the window.
-3. Read what it makes. The list above the button shows every animation, layer, parameter and menu entry before anything is made. Then press "Set it up".
-4. Look inside. Click on any part of the finished toggle to see how it works and to change it.
-5. Try it. The Test tab runs the menu on a copy of your avatar, so you do not have to upload it first.
-6. Save. Ctrl+S saves. Ctrl+Z takes back what you did.
+- Animators: Layers and state machines, Transitions and conditions, State behaviours, Avatar masks
+- Blend trees: 1D, 2D simple directional, 2D freeform directional, 2D freeform cartesian, Direct, Nested trees
+- Animations: Keys, curves and tangents, Blendshapes, Material properties, Transforms
+- VRChat: All playable layers, Expression menus, Synced parameters, Parameter drivers
 
-### The five tabs
+### What you can edit
 
-1. Explore. Pick an object or something from the list. The sentence above the picture tells you what changes it. Click on a box to go there. You cannot change anything by accident here.
-2. Set up. Does the wiring for toggles, outfits, sliders and faces. The objects, materials, colours and values are yours.
-3. Edit. Changes layers, blend trees, animations, menus and parameters. Drag states to move them, right click on one to make a transition. Animations open as a timeline with your avatar above it.
-4. Test. Tries your menu, hand gestures and parameters on a copy. Your avatar stays the way it is.
-5. Fix. Lists what cannot work and why, and the objects your animations lost because they were renamed or moved. Phase finds the new places where it can, and you choose the rest.
+- State machines. Every layer opens as a graph. Change conditions, exit time and transition duration, write defaults, layer weight, blending mode and avatar mask. Select several states to change them together.
+- Blend trees. All five types, also nested. Drag the motions in the 2D field or type exact positions, thresholds and speeds. Spread the thresholds of a 1D tree evenly with one click.
+- Animations. A timeline with keys and curves, and your avatar above it. Set tangents to smooth, linear or constant, copy keys, reverse an animation or change its length.
+- Menus. Edit expression menus and submenus, with icons, toggles, buttons, radial and axis puppets.
+- Parameters. Set type, default, saved and synced, and see how much of the 256 bits is used. A new name is changed in every animator, menu and parameter driver of the avatar.
+- Layers across avatars. Copy a layer from another animator, or save it as a template. Its states, blend trees and parameters come with it.
+
+### What it tells you
+
+- Connections. Select an object, an animation or a parameter and see the whole chain: menu entry, parameter, transition, state, animation and the property it changes. PhysBones, contacts and VRCFury are included.
+- Errors. It finds missing parameters, conditions that can never be true, states nothing leads to, empty blend trees, blend trees driven by a Bool or Int, and animations of objects or blendshapes that are gone.
+- Preview. The Test tab runs your Base, Additive, Gesture and FX layers on a copy of your avatar. You control it with your own menu, hand gestures and parameters.
+
+### How to start
+
+1. Open the window. Open your avatar project. Then open Tools > SynthDesign > Phase Animation Editor in the menu at the top.
+2. Explore. Select an object in the Hierarchy or pick something from the list. The sentence above the picture tells you what changes it. Click on a box to go there.
+3. Edit. Press "Edit" to change what you are looking at. In a layer, right click on a state to make a transition. Double click on a state to open its animation or blend tree.
+4. Test. Try the change on the copy, before you upload anything.
+5. Fix. Look at the errors. When an object was renamed or moved, its animation paths break. Phase finds the new place where it can, and you choose the rest.
+6. Set up. For common setups, like an outfit or a radial puppet, this tab does the wiring. It lists every animation, layer, parameter and menu entry before it makes them, and you can open each one afterwards.
 
 If you remove Phase, everything you made with it stays and keeps working. New files are in Assets/Animations, in a folder with the name of your avatar.
 
-Ctrl+Z takes a new toggle out of your avatar again, but its animation files stay in that folder. Version 1.0 used the folder Assets/Phase. You can rename it in Unity and everything keeps working. The preview does not move PhysBones and does not run scripts. An animator that several avatars share changes for all of them.
+The preview does not move PhysBones and does not run scripts. An animator that several avatars share changes for all of them. Ctrl+Z takes a new setup out of your avatar again, but its animation files stay in the folder. Version 1.0 used the folder Assets/Phase. You can rename it in Unity and everything keeps working.
